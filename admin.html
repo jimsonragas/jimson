@@ -32,19 +32,32 @@
     </section>
     <section id="dashboard" class="hidden">
       <div class="welcome">
-        <div><p class="eyebrow">CONTROL CENTER</p><h1>Project dashboard</h1><p class="muted">Manage portfolio project records. Database access is enforced by Supabase Row Level Security.</p></div>
+        <div><p class="eyebrow">CONTROL CENTER</p><h1>Project dashboard</h1><p class="muted">Manage project details, images, and public visibility.</p></div>
         <button id="signout" class="secondary">Sign out</button>
       </div>
       <section class="panel">
         <h2 id="editor-title">Add a project</h2>
         <form id="project-form" class="project-form">
           <input type="hidden" id="project-id">
-          <label for="title">Project title</label><input id="title" maxlength="160" required>
+          <input type="hidden" id="existing-image-url">
+          <label for="title">Project title *</label><input id="title" maxlength="160" required>
+          <div class="form-grid">
+            <div><label for="category">Category</label>
+              <select id="category"><option>Road</option><option>Building</option><option>Bridge</option><option>Drainage</option><option>Water Infrastructure</option><option>Other</option></select>
+            </div>
+            <div><label for="project-status-select">Project status</label>
+              <select id="project-status-select"><option>Completed</option><option>Ongoing</option><option>On Hold</option></select>
+            </div>
+          </div>
           <label for="location">Location</label><input id="location" maxlength="160">
           <label for="contract-value">Contract value (optional)</label><input id="contract-value" maxlength="80" placeholder="e.g. ₱50 Million">
           <label for="description">Description</label><textarea id="description" rows="4" maxlength="3000"></textarea>
-          <label for="project-url">Public project image or document URL (optional)</label><input id="project-url" type="url" maxlength="2048">
-          <div class="actions"><button class="primary" type="submit">Save project</button><button class="secondary hidden" id="cancel-edit" type="button">Cancel edit</button></div>
+          <label for="project-image">Project cover image (JPG, PNG, WebP; max 5 MB)</label>
+          <input id="project-image" type="file" accept="image/jpeg,image/png,image/webp">
+          <p id="image-help" class="field-help">Choose a clear project photo. Images are uploaded to the public portfolio image bucket.</p>
+          <label for="project-url">External project files URL (optional)</label><input id="project-url" type="url" maxlength="2048" placeholder="Google Drive or other public link">
+          <label class="publish-toggle"><input id="is-published" type="checkbox" checked> Publish this project on my public portfolio</label>
+          <div class="actions"><button class="primary" type="submit" id="save-project">Save project</button><button class="secondary hidden" id="cancel-edit" type="button">Cancel edit</button></div>
           <p id="project-status" class="status" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -52,7 +65,7 @@
         <div class="list-heading"><h2>Saved projects</h2><button id="refresh" class="secondary">Refresh</button></div>
         <div id="project-list" class="project-list"><p class="muted">Loading projects…</p></div>
       </section>
-      <p class="footnote">This dashboard is not a substitute for server-side authorization. Keep RLS enabled and never place a Supabase service-role key in this repository.</p>
+      <p class="footnote">Keep Supabase Row Level Security enabled. Only public portfolio images belong in the public image bucket; do not upload confidential client drawings or personal information.</p>
     </section>
   </main>
 </body>
