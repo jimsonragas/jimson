@@ -1,4 +1,4 @@
-// NAV: shadow on scroll and accessible mobile toggle
+/* NAV: shadow on scroll and accessible mobile toggle */
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 24);
@@ -33,6 +33,67 @@ document.addEventListener('keydown', (e) => {
     navLinks.setAttribute('aria-hidden', 'true');
   }
 });
+
+// Split the project collection into a featured vertical showcase and a horizontal archive.
+// Add the project-card--vertical class in the HTML to place additional cards in the showcase.
+const projectList = document.querySelector('#projects .project-cards');
+if (projectList) {
+  const projectCards = [...projectList.querySelectorAll(':scope > .project-card')];
+  if (projectCards.length) {
+    const groups = [
+      {
+        className: 'project-group project-group--vertical',
+        title: 'Vertical projects',
+        description: 'Featured work, presented with room for the story and details.',
+        cardClass: 'project-group__cards project-group__cards--vertical'
+      },
+      {
+        className: 'project-group project-group--horizontal',
+        title: 'Horizontal projects',
+        description: 'More projects and experience, in a quick-to-scan format.',
+        cardClass: 'project-group__cards project-group__cards--horizontal'
+      }
+    ].map(({ className, title, description, cardClass }) => {
+      const section = document.createElement('section');
+      section.className = className;
+      const heading = document.createElement('div');
+      heading.className = 'project-group__heading';
+      const titleElement = document.createElement('h3');
+      titleElement.className = 'project-group__title';
+      titleElement.textContent = title;
+      titleElement.id = `project-group-${className.includes('vertical') ? 'vertical' : 'horizontal'}`;
+      const intro = document.createElement('p');
+      intro.className = 'project-group__description';
+      intro.textContent = description;
+      const cards = document.createElement('div');
+      cards.className = cardClass;
+      section.setAttribute('aria-labelledby', titleElement.id);
+      heading.append(titleElement, intro);
+      section.append(heading, cards);
+      return { section, cards };
+    });
+
+    projectCards.forEach((card, index) => {
+      // The existing Featured project is the vertical lead; new projects default to horizontal.
+      const isVertical = card.classList.contains('project-card--vertical') ||
+        (index === 0 && card.querySelector('.project-badge'));
+      card.classList.toggle('project-card--vertical', Boolean(isVertical));
+      card.classList.toggle('project-card--horizontal', !isVertical);
+      groups[isVertical ? 0 : 1].cards.append(card);
+    });
+
+    groups.forEach(({ section }) => {
+      if (section.querySelector('.project-card')) projectList.append(section);
+    });
+    projectList.classList.add('project-groups');
+  }
+}
+
+// Load the project layout as a small, isolated stylesheet so the rest of the site is unchanged.
+const projectStylesheet = document.createElement('link');
+projectStylesheet.rel = 'stylesheet';
+projectStylesheet.href = 'projects.css';
+document.head.append(projectStylesheet);
 
 // SCROLL REVEAL
 const reveals = document.querySelectorAll('.reveal');
