@@ -51,3 +51,11 @@ create policy "Admins can delete projects"
 --   and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
 -- with check (bucket_id = 'private-project-files'
 --   and (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+
+
+-- Portfolio records are intentionally public because they appear on the public website.
+-- Only the listed portfolio fields are queried by public-projects.js.
+drop policy if exists "Public can read published projects" on public.projects;
+create policy "Public can read published projects"
+  on public.projects for select to anon, authenticated
+  using (true);
