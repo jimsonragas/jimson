@@ -236,3 +236,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (card && !card.contains(event.relatedTarget)) card.classList.remove('pointer-hover');
   });
 })();
+
+
+/* Decorative blueprint SVG overlay, generated locally without external assets */
+(() => {
+  const hero = document.querySelector('.hero');
+  if (!hero || hero.querySelector('.blueprint-overlay')) return;
+  const overlay = document.createElement('div');
+  overlay.className = 'blueprint-overlay';
+  overlay.setAttribute('aria-hidden','true');
+  overlay.innerHTML = '<svg viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><g class="bp-faint" fill="none"><path d="M60 90H1380M60 180H1380M60 270H1380M60 360H1380M60 450H1380M60 540H1380M60 630H1380M180 40V680M360 40V680M540 40V680M720 40V680M900 40V680M1080 40V680M1260 40V680"/><path d="M120 610L360 370L540 490L810 190L1040 340L1300 110"/></g><g class="bp-line"><path d="M840 600V300H1010V600M870 300V255H980V300M840 360H1010M840 420H1010M840 480H1010M840 540H1010M880 300V600M930 300V600M970 300V600"/><path d="M1080 590V230H1260V590M1100 230V190H1240V230M1080 320H1260M1080 410H1260M1080 500H1260M1125 230V590M1170 230V590M1215 230V590"/><path d="M730 620L840 600M1010 600L1080 590M1260 590L1370 620M790 250L840 300M1010 300L1060 250"/></g><g><circle class="bp-dot" cx="840" cy="300" r="3"/><circle class="bp-dot" cx="1010" cy="600" r="3"/><circle class="bp-dot" cx="1080" cy="230" r="3"/><circle class="bp-dot" cx="1260" cy="590" r="3"/></g></svg>';
+  hero.prepend(overlay);
+})();
