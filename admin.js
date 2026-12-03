@@ -62,7 +62,7 @@
     const list = document.getElementById("project-list");
     list.textContent = "Loading projects…";
     const { data, error } = await client.from("projects")
-      .select("id,title,category,project_status,location,contract_value,description,project_url,image_url,is_published,created_at")
+      .select("id,title,category,project_status,location,contract_value,description,project_url,image_url,is_published,is_featured,created_at")
       .order("created_at", { ascending: false });
     if (error) { list.textContent = "Could not load projects: " + error.message; return; }
     projects = data || [];
@@ -93,7 +93,7 @@
       meta.textContent = [project.category, project.project_status, project.location].filter(Boolean).join(" · ");
       const visibility = document.createElement("span");
       visibility.className = project.is_published ? "visibility published" : "visibility draft";
-      visibility.textContent = project.is_published ? "Published" : "Draft";
+      visibility.textContent = (project.is_published ? "Published" : "Draft") + (project.is_featured ? " · Featured" : "");
       const description = document.createElement("p");
       description.textContent = project.description || "";
       details.append(heading, meta, visibility, description);
@@ -153,6 +153,7 @@
     document.getElementById("description").value = project.description || "";
     document.getElementById("project-url").value = project.project_url || "";
     document.getElementById("is-published").checked = !!project.is_published;
+    document.getElementById("is-featured").checked = !!project.is_featured;
     document.getElementById("image-help").textContent = project.image_url ? "Current image retained unless you choose a replacement." : "No cover image uploaded yet.";
     document.getElementById("editor-title").textContent = "Edit project";
     document.getElementById("cancel-edit").classList.remove("hidden");
@@ -177,7 +178,8 @@
         description: document.getElementById("description").value.trim() || null,
         project_url: document.getElementById("project-url").value.trim() || null,
         image_url: imageUrl,
-        is_published: document.getElementById("is-published").checked
+        is_published: document.getElementById("is-published").checked,
+        is_featured: document.getElementById("is-featured").checked
       };
       const result = id
         ? await client.from("projects").update(payload).eq("id", id)
