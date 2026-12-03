@@ -969,3 +969,20 @@ html[data-theme="light"] nav.open .nav-links a{color:#243443}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #e2bd78;outline-offset:3px}
 .nav-links a{white-space:nowrap}
 @media(max-width:900px){nav .nav-inner{min-width:0}.nav-cta{white-space:nowrap}.nav-links{max-width:100%}}
+
+
+/* Subtle motion accents for portfolio iconography */
+@keyframes iconFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+@keyframes iconPulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,180,200,.12)} 50%{box-shadow:0 0 0 7px rgba(0,180,200,0)} }
+@keyframes iconShimmer { 0%{filter:brightness(1)} 50%{filter:brightness(1.12)} 100%{filter:brightness(1)} }
+.skill-icon-wrap{animation:iconFloat 4.2s ease-in-out infinite;}
+.skill-card:nth-child(2) .skill-icon-wrap{animation-delay:.55s}
+.skill-card:nth-child(3) .skill-icon-wrap{animation-delay:1.1s}
+.sw-card img{transition:transform .35s ease,filter .35s ease;transform-origin:center;}
+.sw-card:hover img,.sw-card:focus-within img{transform:translateY(-4px) scale(1.08);filter:drop-shadow(0 5px 8px rgba(0,180,200,.18));}
+.contact-icon-box{animation:iconPulse 3.8s ease-in-out infinite;}
+.contact-item:nth-child(2) .contact-icon-box{animation-delay:.7s}
+.contact-item:nth-child(3) .contact-icon-box{animation-delay:1.4s}
+.social-pill svg{transition:transform .3s ease;}
+.social-pill:hover svg{transform:translateY(-3px) rotate(-5deg);}
+@media (prefers-reduced-motion:reduce){.skill-icon-wrap,.contact-icon-box{animation:none!important}.sw-card img,.social-pill svg{transition:none!important}}
