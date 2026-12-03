@@ -66,14 +66,24 @@
   detailDialog.addEventListener("click",event=>{if(event.target===detailDialog)detailDialog.close();});
 
   async function renderProjects() {
-    const { data, error } = await client.from("projects")
+    let result = await client.from("projects")
       .select("id,title,category,project_status,location,contract_value,description,project_url,image_url,is_featured,created_at")
       .eq("is_published", true)
       .order("is_featured", { ascending: false })
       .order("created_at", { ascending: false });
+    // Gracefully support databases where the optional featured-column migration
+    // has not yet been applied.
+    if (result.error && /is_featured|column/i.test(result.error.message)) {
+      result = await client.from("projects")
+        .select("id,title,category,project_status,location,contract_value,description,project_url,image_url,created_at")
+        .eq("is_published", true)
+        .order("created_at", { ascending: false);
+      if (result.data) result.data = result.data.map(project => ({...project,is_featured:false}));
+    }
+    const { data, error } = result;
     if (error) {
       console.warn("Could not load published portfolio projects:", error.message);
-      if (status) status.textContent = "";
+      if (status) status.textContent = "Projects are temporarily unavailable.";
       return;
     }
     container.querySelectorAll(".database-project").forEach(el=>el.remove());
@@ -104,7 +114,8 @@
       if(project.category||project.project_status)body.append(make("p","project-meta",[project.category,project.project_status].filter(Boolean).join(" · ")));
       if(project.location)body.append(make("p","project-loc","📍 "+project.location));
       if(project.description)body.append(make("p","project-desc",project.description));
-      const detailButton=make("button","project-detail-button","View Project Details");detailButton.type="button";detailButton.addEventListener("click",()=>openDetails(project));body.append(detailButton);\n      const fileUrl=safeHttpUrl(project.project_url);
+      const detailButton=make("button","project-detail-button","View Project Details");detailButton.type="button";detailButton.addEventListener("click",()=>openDetails(project));body.append(detailButton);
+      const fileUrl=safeHttpUrl(project.project_url);
       if(fileUrl&&!/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(fileUrl)){
         const link=make("a","btn-drive","View Project Files");link.href=fileUrl;link.target="_blank";link.rel="noopener noreferrer";body.append(link);
       }
