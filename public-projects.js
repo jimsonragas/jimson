@@ -77,7 +77,7 @@
       result = await client.from("projects")
         .select("id,title,category,project_status,location,contract_value,description,project_url,image_url,created_at")
         .eq("is_published", true)
-        .order("created_at", { ascending: false);
+        .order("created_at", { ascending: false });
       if (result.data) result.data = result.data.map(project => ({...project,is_featured:false}));
     }
     const { data, error } = result;
