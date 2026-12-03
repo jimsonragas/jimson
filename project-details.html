@@ -21,6 +21,14 @@
 .detail-description{color:#bdc9d4;line-height:1.85;white-space:pre-line}
 .detail-files{display:inline-flex;margin-top:24px;padding:12px 17px;border-radius:10px;background:#dfbd7d;color:#172635;text-decoration:none;font-weight:700}
 .detail-state{color:#b9c9d6;line-height:1.7}
+.detail-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:clamp(18px,4vw,36px);border-top:1px solid rgba(225,190,124,.12)}
+.detail-gallery button{padding:0;border:1px solid rgba(225,190,124,.2);border-radius:12px;overflow:hidden;background:#101c29;cursor:zoom-in;aspect-ratio:4/3}
+.detail-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(4,9,14,.94);place-items:center;padding:20px;border:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh}
+.detail-lightbox[hidden]{display:none}.detail-lightbox:not([hidden]){display:grid}
+.detail-lightbox img{max-width:94vw;max-height:82vh;object-fit:contain}
+.detail-lightbox button{position:absolute;top:18px;right:22px;border:1px solid #dfbd7d;background:#172635;color:#dfbd7d;border-radius:9px;padding:10px 15px;cursor:pointer}
+
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -37,7 +45,7 @@ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=
 const safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
 if(!id||!cfg.url||!cfg.anonKey||!window.supabase){root.innerHTML='<div class="detail-copy"><p class="detail-state">Project details could not be loaded. Please return to the project gallery.</p></div>';return}
 const client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-const {data,error}=await client.from("projects").select("id,title,category,project_status,location,contract_value,description,project_url,image_url,is_published").eq("id",id).eq("is_published",true).maybeSingle();
+const {data,error}=await client.from("projects").select("id,title,category,project_status,location,contract_value,description,project_url,image_url,gallery_images,is_published").eq("id",id).eq("is_published",true).maybeSingle();
 if(error||!data){root.innerHTML='<div class="detail-copy"><p class="detail-state">This project is unavailable or is no longer published.</p></div>';return}
 root.replaceChildren();const copy=el("div","detail-copy");
 copy.append(el("div","detail-kicker","Engineering Project"));
@@ -47,7 +55,10 @@ if(data.contract_value)copy.append(el("p","detail-value","Contract value: "+data
 if(data.description)copy.append(el("p","detail-description",data.description));
 const link=safeUrl(data.project_url);if(link){const a=el("a","detail-files","View Project Files ↗");a.href=link;a.target="_blank";a.rel="noopener noreferrer";copy.append(a)}
 const image=safeUrl(data.image_url);if(image&&/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(image)){const img=el("img","detail-hero");img.src=image;img.alt=data.title||"Project image";img.loading="eager";root.append(img)}
-root.append(copy);document.title=(data.title||"Project")+" | Jimson D. Ragas";
+root.append(copy);
+const gallery=[...new Set([image,...(Array.isArray(data.gallery_images)?data.gallery_images:[])].map(safeUrl).filter(v=>v&&/\\.(png|jpe?g|webp|gif)(\\?.*)?$/i.test(v)))];
+if(gallery.length>1){const grid=el("div","detail-gallery"),box=document.getElementById("detail-lightbox"),lbimg=document.getElementById("detail-lightbox-image"),close=document.getElementById("detail-lightbox-close");gallery.forEach((url,i)=>{const btn=el("button","");btn.type="button";btn.setAttribute("aria-label","Open project photo "+(i+1));const thumb=el("img","");thumb.src=url;thumb.alt=(data.title||"Project")+" photo "+(i+1);thumb.loading="lazy";btn.append(thumb);btn.addEventListener("click",()=>{lbimg.src=url;lbimg.alt=thumb.alt;box.hidden=false;close.focus()});grid.append(btn)});root.append(grid);const closeBox=()=>{box.hidden=true;lbimg.src=""};close.addEventListener("click",closeBox);box.addEventListener("click",e=>{if(e.target===box)closeBox()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeBox()})}
+document.title=(data.title||"Project")+" | Jimson D. Ragas";
 })();
 </script>
 </body></html>
