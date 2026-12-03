@@ -779,3 +779,10 @@ html[data-theme="dark"] .hero-proofline{color:#aababc}
 .featured-project-index{position:absolute;right:24px;bottom:22px;z-index:1;color:#fff;font-size:.65rem;letter-spacing:2px;font-weight:700}
 html[data-theme="dark"] .featured-project-showcase{box-shadow:0 26px 70px rgba(0,0,0,.25)}
 @media(max-width:780px){.featured-project-showcase.has-project{grid-template-columns:1fr}.featured-project-copy{order:2;padding:30px}.featured-project-visual{order:1;min-height:260px}.featured-project-image,.featured-project-image-placeholder{min-height:280px}.featured-project-title{font-size:2.25rem}}
+
+/* Restore original profile portrait geometry; do not stylize/crop it into an arch */
+.hero-photo-frame{width:360px;height:420px;border-radius:24px;border:0;overflow:hidden;box-shadow:var(--shadow-2)}
+.hero-photo-frame::after{content:none!important}
+.hero-photo{object-fit:cover;object-position:center;filter:saturate(.95)}
+@media(max-width:900px){.hero-photo-frame{width:min(76vw,360px);height:420px;border-radius:24px}}
+@media(max-width:560px){.hero-photo-frame{width:min(82vw,330px);height:390px;border-radius:24px}}
