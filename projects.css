@@ -229,3 +229,6 @@ html[data-theme="light"] #projects .project-detail-button{color:#8b6528;border-c
 @media(max-width:900px){#projects .project-cards:not(.project-groups){grid-template-columns:repeat(2,minmax(0,1fr))}#projects .project-img{height:clamp(180px,28vw,230px)}}
 @media(max-width:600px){#projects .project-cards:not(.project-groups){grid-template-columns:minmax(0,1fr)}#projects .project-img{height:clamp(205px,62vw,285px)}#projects .project-body{padding:19px}#projects .project-header{flex-wrap:wrap}#projects .project-desc{-webkit-line-clamp:5}}
 @media(prefers-reduced-motion:reduce){#projects .project-card.database-project,#projects .project-image,#projects .project-overlay{transition:none!important}}
+
+/* Detail-page navigation link styled consistently with the project action button */
+#projects a.project-detail-button{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
