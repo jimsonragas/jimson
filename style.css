@@ -935,3 +935,16 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .section,html[data-theme="
 .btn-primary:hover,.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(220,185,119,.2)}
 @media(max-width:900px){.reveal{transform:translateY(14px)}.skill-card:hover,.sw-card:hover,.timeline-card:hover,.project-card:hover,.exp-stat:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Animated architectural blueprint overlay */
+.hero{overflow:hidden}
+.hero .blueprint-overlay{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.34;mix-blend-mode:screen}
+.hero .blueprint-overlay svg{width:100%;height:100%;display:block}
+.blueprint-overlay .bp-line{fill:none;stroke:#d8b879;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:900;stroke-dashoffset:900;animation:blueprint-draw 8s ease-in-out infinite alternate}
+.blueprint-overlay .bp-faint{stroke:#a9c1d2;stroke-width:.7;opacity:.42;stroke-dasharray:4 8}
+.blueprint-overlay .bp-dot{fill:#e7c88e;opacity:.7;animation:bp-pulse 4s ease-in-out infinite}
+@keyframes blueprint-draw{to{stroke-dashoffset:0}}
+@keyframes bp-pulse{0%,100%{opacity:.22}50%{opacity:.8}}
+.hero-inner,.hero-content,.hero-photo-wrap{position:relative;z-index:1}
+@media(max-width:700px){.hero .blueprint-overlay{opacity:.18}.blueprint-overlay .bp-line{animation-duration:14s}}
+@media(prefers-reduced-motion:reduce){.blueprint-overlay .bp-line,.blueprint-overlay .bp-dot{animation:none;stroke-dashoffset:0}}
