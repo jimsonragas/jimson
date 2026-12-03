@@ -913,3 +913,9 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .section,html[data-theme="
  .form-row{grid-template-columns:minmax(0,1fr)}
  footer{flex-direction:column;gap:12px;text-align:center;padding:22px 18px}
 }
+
+/* Hero photographic backdrop inspired by the supplied portfolio reference */
+.hero{position:relative;isolation:isolate;background-image:linear-gradient(90deg,rgba(7,17,28,.94) 0%,rgba(10,22,35,.82) 38%,rgba(10,22,35,.35) 72%,rgba(10,22,35,.28) 100%),linear-gradient(0deg,rgba(8,18,29,.55),rgba(8,18,29,.08)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=85');background-size:cover;background-position:center 46%;background-repeat:no-repeat}
+.hero::before{background-image:linear-gradient(rgba(221,190,130,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(221,190,130,.025) 1px,transparent 1px);background-size:48px 48px;opacity:.45;pointer-events:none}
+.hero::after{pointer-events:none}
+@media(max-width:900px){.hero{background-position:58% center;background-image:linear-gradient(90deg,rgba(7,17,28,.9),rgba(10,22,35,.58)),linear-gradient(0deg,rgba(8,18,29,.6),rgba(8,18,29,.15)),url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80')}}
