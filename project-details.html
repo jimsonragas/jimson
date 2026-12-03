@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Engineering project details and portfolio work by Jimson D. Ragas, Licensed Civil Engineer.">
+<meta name="theme-color" content="#172635">
+<title>Project Details | Jimson D. Ragas</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="projects.css">
+<style>
+.project-detail-page{min-height:100vh;padding:clamp(28px,6vw,80px) 20px;background:var(--bg,#101c29);color:var(--text,#e8eef3)}
+.project-detail-page .detail-wrap{max-width:980px;margin:auto}
+.detail-back{display:inline-flex;margin-bottom:28px;color:#dfbd7d;text-decoration:none;font-weight:600}
+.detail-panel{overflow:hidden;border:1px solid rgba(225,190,124,.2);border-radius:22px;background:#172635;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.detail-hero{width:100%;max-height:560px;object-fit:cover;display:block;background:#22384a}
+.detail-copy{padding:clamp(22px,5vw,52px)}
+.detail-kicker{color:#dfbd7d;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.detail-title{margin:10px 0 18px;color:#f1f5f8;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}
+.detail-meta{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 24px}
+.detail-meta span{padding:7px 11px;border:1px solid rgba(225,190,124,.2);border-radius:999px;color:#c7d3dc;font-size:.8rem}
+.detail-value{color:#e4c486;font-weight:700;margin:0 0 18px}
+.detail-description{color:#bdc9d4;line-height:1.85;white-space:pre-line}
+.detail-files{display:inline-flex;margin-top:24px;padding:12px 17px;border-radius:10px;background:#dfbd7d;color:#172635;text-decoration:none;font-weight:700}
+.detail-state{color:#b9c9d6;line-height:1.7}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="project-detail-page"><div class="detail-wrap">
+<a class="detail-back" href="index.html#projects">← Back to projects</a>
+<div id="project-detail" class="detail-panel"><div class="detail-copy"><p class="detail-state" role="status">Loading project information…</p></div></div>
+</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script>
+(async()=>{
+const root=document.getElementById("project-detail"),cfg=window.SUPABASE_CONFIG||{},id=new URLSearchParams(location.search).get("id");
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+const safeUrl=v=>{try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return""}};
+if(!id||!cfg.url||!cfg.anonKey||!window.supabase){root.innerHTML='<div class="detail-copy"><p class="detail-state">Project details could not be loaded. Please return to the project gallery.</p></div>';return}
+const client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+const {data,error}=await client.from("projects").select("id,title,category,project_status,location,contract_value,description,project_url,image_url,is_published").eq("id",id).eq("is_published",true).maybeSingle();
+if(error||!data){root.innerHTML='<div class="detail-copy"><p class="detail-state">This project is unavailable or is no longer published.</p></div>';return}
+root.replaceChildren();const copy=el("div","detail-copy");
+copy.append(el("div","detail-kicker","Engineering Project"));
+copy.append(el("h1","detail-title",data.title||"Project details"));
+const meta=el("div","detail-meta");[data.category,data.project_status,data.location].filter(Boolean).forEach(v=>meta.append(el("span","",v)));if(meta.childElementCount)copy.append(meta);
+if(data.contract_value)copy.append(el("p","detail-value","Contract value: "+data.contract_value));
+if(data.description)copy.append(el("p","detail-description",data.description));
+const link=safeUrl(data.project_url);if(link){const a=el("a","detail-files","View Project Files ↗");a.href=link;a.target="_blank";a.rel="noopener noreferrer";copy.append(a)}
+const image=safeUrl(data.image_url);if(image&&/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(image)){const img=el("img","detail-hero");img.src=image;img.alt=data.title||"Project image";img.loading="eager";root.append(img)}
+root.append(copy);document.title=(data.title||"Project")+" | Jimson D. Ragas";
+})();
+</script>
+</body></html>
