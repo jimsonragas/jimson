@@ -39,7 +39,7 @@
         <h2 id="editor-title">Add a project</h2>
         <form id="project-form" class="project-form">
           <input type="hidden" id="project-id">
-          <input type="hidden" id="existing-image-url">
+          <input type="hidden" id="existing-image-url"><input type="hidden" id="existing-gallery-urls">
           <label for="title">Project title *</label><input id="title" maxlength="160" required>
           <div class="form-grid">
             <div><label for="category">Category</label>
@@ -56,6 +56,7 @@
           <label for="project-image">Project cover image (JPG, PNG, WebP; max 5 MB)</label>
           <input id="project-image" type="file" accept="image/jpeg,image/png,image/webp">
           <p id="image-help" class="field-help">Choose a clear project photo. Images are uploaded to the public portfolio image bucket.</p>
+          <label for="project-gallery">Additional project photos (optional; select multiple)</label><input id="project-gallery" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="field-help">Add supplementary site photos, drawings, or progress views. Existing gallery images are retained when editing.</p>
           <label for="project-url">External project files URL (optional)</label><input id="project-url" type="url" maxlength="2048" placeholder="Google Drive or other public link">
           <label class="publish-toggle"><input id="is-published" type="checkbox" checked> Publish this project on my public portfolio</label>
           <div class="actions"><button class="primary" type="submit" id="save-project">Save project</button><button class="secondary hidden" id="cancel-edit" type="button">Cancel edit</button></div>
