@@ -250,32 +250,20 @@ document.addEventListener('DOMContentLoaded', () => {
 })();
 
 
-/* Accessible, persistent color-theme switch and responsive menu state */
+/* Reliable persisted theme toggle; use one canonical root attribute */
 (() => {
-  const root = document.documentElement;
-  const toggle = document.getElementById('theme-toggle');
-  const applyTheme = theme => {
-    const next = theme === 'light' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('jimson-theme', next); } catch (_) {}
-    if (toggle) {
-      toggle.textContent = next === 'dark' ? '☀' : '☾';
-      toggle.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-      toggle.title = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    }
+  const root=document.documentElement;
+  const toggle=document.getElementById('theme-toggle');
+  const applyTheme=theme=>{
+    const next=theme==='light'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    root.dataset.theme=next;
+    try{localStorage.setItem('jimson-theme',next);}catch(e){}
+    if(toggle){toggle.textContent=next==='dark'?'☀':'☾';toggle.setAttribute('aria-label',next==='dark'?'Switch to light theme':'Switch to dark theme');toggle.title=next==='dark'?'Switch to light mode':'Switch to dark mode';}
   };
-  applyTheme(root.getAttribute('data-theme') || 'dark');
-  toggle?.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-
-  const setMenuA11y = () => {
-    const mobile = window.matchMedia('(max-width: 900px)').matches;
-    const opened = nav?.classList.contains('open') || false;
-    navLinks?.setAttribute('aria-hidden', String(mobile && !opened));
-    if (!mobile) {
-      nav?.classList.remove('open');
-      hamburger?.setAttribute('aria-expanded','false');
-    }
-  };
-  setMenuA11y();
-  window.addEventListener('resize', setMenuA11y, {passive:true});
+  let saved='dark';try{saved=localStorage.getItem('jimson-theme')||'dark';}catch(e){}
+  applyTheme(saved);
+  toggle?.addEventListener('click',()=>applyTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+  const setMenuA11y=()=>{const mobile=window.matchMedia('(max-width:900px)').matches;const opened=nav?.classList.contains('open')||false;navLinks?.setAttribute('aria-hidden',String(mobile&&!opened));if(!mobile){nav?.classList.remove('open');hamburger?.setAttribute('aria-expanded','false');}};
+  setMenuA11y();window.addEventListener('resize',setMenuA11y,{passive:true});
 })();
