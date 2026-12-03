@@ -948,3 +948,9 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .section,html[data-theme="
 .hero-inner,.hero-content,.hero-photo-wrap{position:relative;z-index:1}
 @media(max-width:700px){.hero .blueprint-overlay{opacity:.18}.blueprint-overlay .bp-line{animation-duration:14s}}
 @media(prefers-reduced-motion:reduce){.blueprint-overlay .bp-line,.blueprint-overlay .bp-dot{animation:none;stroke-dashoffset:0}}
+
+/* Navbar now uses the full width for section navigation */
+nav .nav-inner{justify-content:space-between}
+.nav-links{flex:1;justify-content:space-evenly;margin:0;min-width:0}
+.nav-cta{margin-left:0;flex-shrink:0}
+@media(max-width:900px){nav .nav-inner{flex-wrap:nowrap}.nav-links{flex:1}.nav-cta{margin-left:0}}
