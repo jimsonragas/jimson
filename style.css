@@ -949,8 +949,8 @@ html[data-theme="dark"] .hero,html[data-theme="dark"] .section,html[data-theme="
 @media(max-width:700px){.hero .blueprint-overlay{opacity:.18}.blueprint-overlay .bp-line{animation-duration:14s}}
 @media(prefers-reduced-motion:reduce){.blueprint-overlay .bp-line,.blueprint-overlay .bp-dot{animation:none;stroke-dashoffset:0}}
 
-/* Preserve original nav link spacing after removing brand */
+/* Left-align navigation at the corner; retain original link gap */
 nav .nav-inner{justify-content:flex-start}
-.nav-links{flex:initial;justify-content:center;gap:clamp(14px,2.3vw,34px);margin:0 auto;min-width:0}
-.nav-cta{margin-left:0;flex-shrink:0}
+.nav-links{flex:initial;justify-content:flex-start;gap:clamp(14px,2.3vw,34px);margin:0;min-width:0}
+.nav-cta{margin-left:auto;flex-shrink:0}
 @media(max-width:900px){nav .nav-inner{flex-wrap:nowrap}.nav-links{flex:initial}}
