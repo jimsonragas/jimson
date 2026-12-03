@@ -93,26 +93,6 @@
       categoryFilter.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());
       categories.forEach(category=>categoryFilter.append(new Option(category,category)));
     }
-    const showcase=document.getElementById("featured-project-showcase");
-    if(showcase){
-      showcase.replaceChildren();
-      const showcaseProject=(data||[]).find(p=>p.is_featured)||(data||[])[0];
-      if(showcaseProject){
-        showcase.classList.add("has-project");
-        const copy=make("div","featured-project-copy");
-        copy.append(make("p","featured-project-kicker","SELECTED PROJECT · "+(showcaseProject.category||"ENGINEERING")));
-        copy.append(make("h3","featured-project-title",showcaseProject.title||"Featured project"));
-        if(showcaseProject.location)copy.append(make("p","featured-project-location","↗ "+showcaseProject.location));
-        if(showcaseProject.description)copy.append(make("p","featured-project-description",showcaseProject.description));
-        const cta=make("button","featured-project-cta","Explore case study ↗");cta.type="button";cta.addEventListener("click",()=>openDetails(showcaseProject));copy.append(cta);
-        const visual=make("div","featured-project-visual");
-        const showcaseUrl=safeHttpUrl(showcaseProject.image_url);
-        if(showcaseUrl&&/\\.(png|jpe?g|webp|gif)(\\?.*)?$/i.test(showcaseUrl)){const im=make("img","featured-project-image");im.src=showcaseUrl;im.alt=showcaseProject.title||"Featured construction project";im.loading="lazy";visual.append(im);}
-        else visual.append(make("div","featured-project-image-placeholder","ENGINEERING / PROJECT"));
-        visual.append(make("span","featured-project-index","01 / PORTFOLIO"));
-        showcase.append(copy,visual);
-      }else showcase.classList.remove("has-project");
-    }
     (data || []).forEach(project => {
       const title=(project.title||"").trim();
       if(!title)return;
