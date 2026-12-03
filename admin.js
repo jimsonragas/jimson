@@ -35,7 +35,7 @@
       return false;
     }
     showSignedIn(true);
-    await loadProjects();
+    await Promise.all([loadProjects(), loadAnalytics()]);
     return true;
   }
 
@@ -116,6 +116,36 @@
       list.append(item);
     });
   }
+
+
+  async function loadAnalytics() {
+    const totalEl=document.getElementById("analytics-total"),todayEl=document.getElementById("analytics-today"),monthEl=document.getElementById("analytics-month"),clicksEl=document.getElementById("analytics-clicks"),recent=document.getElementById("analytics-recent"),refresh=document.getElementById("analytics-refresh");
+    if(!recent)return;
+    if(refresh)refresh.disabled=true;
+    recent.textContent="Loading analytics…";
+    const {data,error}=await client.from("portfolio_analytics_events").select("event_name,details,created_at").order("created_at",{ascending:false}).limit(1000);
+    if(refresh)refresh.disabled=false;
+    if(error){recent.textContent="Analytics unavailable: "+error.message+" — ensure the analytics SQL and admin read policy are applied.";return;}
+    const rows=data||[],now=new Date(),today=now.toLocaleDateString();
+    const dayRows=rows.filter(r=>new Date(r.created_at).toLocaleDateString()===today);
+    const monthCutoff=new Date(now);monthCutoff.setDate(now.getDate()-30);
+    const monthRows=rows.filter(r=>new Date(r.created_at)>=monthCutoff);
+    const visits=rows.filter(r=>r.event_name==="page_view"),todayVisits=dayRows.filter(r=>r.event_name==="page_view"),monthVisits=monthRows.filter(r=>r.event_name==="page_view"),interactions=rows.filter(r=>r.event_name==="project_interaction");
+    if(totalEl)totalEl.textContent=visits.length+(rows.length===1000?"+":"");
+    if(todayEl)todayEl.textContent=todayVisits.length;
+    if(monthEl)monthEl.textContent=monthVisits.length;
+    if(clicksEl)clicksEl.textContent=interactions.length;
+    recent.replaceChildren();
+    if(!rows.length){recent.textContent="No recorded events yet. Visit the public portfolio after deploying analytics to create a test event.";return;}
+    rows.slice(0,12).forEach(row=>{
+      const item=document.createElement("div");item.className="analytics-event";
+      const label=document.createElement("strong");label.textContent=row.event_name==="page_view"?"Page visit":"Project interaction";
+      const detail=document.createElement("span");detail.textContent=String(row.details?.action||row.details?.path||"Portfolio event");
+      const time=document.createElement("time");time.dateTime=row.created_at;time.textContent=new Date(row.created_at).toLocaleString();
+      item.append(label,detail,time);recent.append(item);
+    });
+  }
+  document.getElementById("analytics-refresh")?.addEventListener("click",loadAnalytics);
 
   async function uploadImage(file) {
     if (!file) return document.getElementById("existing-image-url").value || null;
