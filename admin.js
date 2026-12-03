@@ -254,8 +254,12 @@
 
   document.getElementById("cancel-edit").addEventListener("click", resetEditor);
   document.getElementById("refresh").addEventListener("click", loadProjects);
-  client.auth.onAuthStateChange((_event, session) => {
-    if (!session) showSignedIn(false);
+  client.auth.onAuthStateChange((event, session) => {
+    if (!session) { showSignedIn(false); return; }
+    if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
+      // Run outside the auth callback to avoid blocking Supabase's auth lock.
+      setTimeout(() => { requireAdmin(session); }, 0);
+    }
   });
   client.auth.getSession().then(({ data }) => requireAdmin(data.session));
 })();
