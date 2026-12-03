@@ -112,7 +112,7 @@
       if(project.contract_value)header.append(make("span","project-contract",project.contract_value));
       body.append(header);
       // Category, status, location, and description are shown in the details dialog only.
-      const detailButton=make("button","project-detail-button","View Project Details");detailButton.type="button";detailButton.addEventListener("click",()=>openDetails(project));body.append(detailButton);
+      const detailButton=make("a","project-detail-button","View Project Details");detailButton.href="project-details.html?id="+encodeURIComponent(project.id);body.append(detailButton);
       const fileUrl=safeHttpUrl(project.project_url);
       if(fileUrl&&!/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(fileUrl)){
         const link=make("a","btn-drive","View Project Files");link.href=fileUrl;link.target="_blank";link.rel="noopener noreferrer";body.append(link);
