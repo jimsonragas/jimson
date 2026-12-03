@@ -803,7 +803,7 @@ nav .nav-inner{max-width:1500px;gap:clamp(12px,2vw,34px);padding:15px clamp(18px
 .nav-links a:hover,.nav-links a:focus{color:#e5c68a}
 .nav-cta{background:transparent;color:#f0f4f7;border:1px solid rgba(238,244,248,.65);box-shadow:none;border-radius:14px;padding:11px 17px;white-space:nowrap}
 .nav-cta:hover{background:rgba(255,255,255,.08);box-shadow:none}
-.theme-toggle{display:none}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;color:#f0f4f7;border:1px solid rgba(238,244,248,.45);background:transparent;border-radius:12px;padding:9px 12px;cursor:pointer}\n.theme-toggle:hover{background:rgba(255,255,255,.08)}
 .hero{background:radial-gradient(ellipse at 78% 22%,rgba(160,174,202,.22),transparent 36%),linear-gradient(115deg,#0c1823 0%,#17283a 54%,#27384c 100%);padding:142px 0 54px;min-height:620px}
 .hero::before{background-image:linear-gradient(rgba(226,194,133,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(226,194,133,.035) 1px,transparent 1px)}
 .hero::after{border-color:rgba(214,180,119,.1);box-shadow:0 0 0 42px rgba(214,180,119,.02),0 0 0 90px rgba(214,180,119,.015)}
