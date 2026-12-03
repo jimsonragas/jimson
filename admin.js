@@ -176,7 +176,9 @@
   function resetEditor() {
     projectForm.reset();
     document.getElementById("project-id").value = "";
-    document.getElementById("existing-image-url").value = "";\n    document.getElementById("existing-gallery-urls").value = "";\n    document.getElementById("project-gallery").value = "";
+    document.getElementById("existing-image-url").value = "";
+    document.getElementById("existing-gallery-urls").value = "";
+    document.getElementById("project-gallery").value = "";
     document.getElementById("editor-title").textContent = "Add a project";
     document.getElementById("cancel-edit").classList.add("hidden");
     document.getElementById("image-help").textContent = "Choose a clear project photo. Images are uploaded to the public portfolio image bucket.";
@@ -186,7 +188,9 @@
     const project = projects.find((item) => item.id === id);
     if (!project) return;
     document.getElementById("project-id").value = project.id;
-    document.getElementById("existing-image-url").value = project.image_url || "";\n    document.getElementById("existing-gallery-urls").value = JSON.stringify(project.gallery_images || []);\n    document.getElementById("project-gallery").value = "";
+    document.getElementById("existing-image-url").value = project.image_url || "";
+    document.getElementById("existing-gallery-urls").value = JSON.stringify(project.gallery_images || []);
+    document.getElementById("project-gallery").value = "";
     document.getElementById("title").value = project.title || "";
     document.getElementById("category").value = project.category || "Other";
     document.getElementById("project-status-select").value = project.project_status || "Completed";
@@ -210,7 +214,11 @@
     try {
       const id = document.getElementById("project-id").value;
       const imageFile = document.getElementById("project-image").files[0];
-      const imageUrl = await uploadImage(imageFile);\n      const galleryFiles = Array.from(document.getElementById("project-gallery").files || []);\n      const retainedGallery = JSON.parse(document.getElementById("existing-gallery-urls").value || "[]");\n      const uploadedGallery = await Promise.all(galleryFiles.map(uploadImage));\n      const galleryImages = [...retainedGallery, ...uploadedGallery].filter(Boolean).filter((url,index,arr)=>arr.indexOf(url)===index);
+      const imageUrl = await uploadImage(imageFile);
+      const galleryFiles = Array.from(document.getElementById("project-gallery").files || []);
+      const retainedGallery = JSON.parse(document.getElementById("existing-gallery-urls").value || "[]");
+      const uploadedGallery = await Promise.all(galleryFiles.map(uploadImage));
+      const galleryImages = [...retainedGallery, ...uploadedGallery].filter(Boolean).filter((url,index,arr)=>arr.indexOf(url)===index);
       const payload = {
         title: document.getElementById("title").value.trim(),
         category: document.getElementById("category").value,
