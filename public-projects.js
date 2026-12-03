@@ -26,6 +26,11 @@
   };
   const normalize = value => (value || "").toLocaleLowerCase().trim();
   let cards = [];
+  const detailDialog=document.createElement("dialog");
+  detailDialog.className="project-detail-dialog";
+  detailDialog.innerHTML='<form method="dialog" class="project-detail-shell"><button class="project-detail-close" aria-label="Close details">×</button><div class="project-detail-content"></div></form>';
+  document.body.append(detailDialog);
+  const detailContent=detailDialog.querySelector(".project-detail-content");
 
   function applyFilters() {
     const term = normalize(search?.value);
@@ -44,6 +49,21 @@
       if (!empty) { empty=make("p","project-filter-empty","No projects match your search or category."); container.append(empty); }
     } else if (empty) empty.remove();
   }
+
+  function openDetails(project) {
+    detailContent.replaceChildren();
+    const title=make("h2","",project.title||"Project details");title.id="project-detail-title";detailDialog.setAttribute("aria-labelledby","project-detail-title");detailContent.append(title);
+    const meta=[project.category,project.project_status,project.location].filter(Boolean).join(" · ");
+    if(meta)detailContent.append(make("p","project-detail-meta",meta));
+    const imgUrl=safeHttpUrl(project.image_url);
+    if(imgUrl&&/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(imgUrl)){const img=make("img","project-detail-image");img.src=imgUrl;img.alt=project.title||"Project photo";detailContent.append(img);}
+    if(project.contract_value)detailContent.append(make("p","project-detail-value","Contract value: "+project.contract_value));
+    if(project.description)detailContent.append(make("p","project-detail-description",project.description));
+    const file=safeHttpUrl(project.project_url);
+    if(file&&!/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(file)){const a=make("a","project-detail-files","Open project files");a.href=file;a.target="_blank";a.rel="noopener noreferrer";detailContent.append(a);}
+    if(detailDialog.showModal)detailDialog.showModal();else detailDialog.setAttribute("open","");
+  }
+  detailDialog.addEventListener("click",event=>{if(event.target===detailDialog)detailDialog.close();});
 
   async function renderProjects() {
     const { data, error } = await client.from("projects")
@@ -84,7 +104,7 @@
       if(project.category||project.project_status)body.append(make("p","project-meta",[project.category,project.project_status].filter(Boolean).join(" · ")));
       if(project.location)body.append(make("p","project-loc","📍 "+project.location));
       if(project.description)body.append(make("p","project-desc",project.description));
-      const fileUrl=safeHttpUrl(project.project_url);
+      const detailButton=make("button","project-detail-button","View Project Details");detailButton.type="button";detailButton.addEventListener("click",()=>openDetails(project));body.append(detailButton);\n      const fileUrl=safeHttpUrl(project.project_url);
       if(fileUrl&&!/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(fileUrl)){
         const link=make("a","btn-drive","View Project Files");link.href=fileUrl;link.target="_blank";link.rel="noopener noreferrer";body.append(link);
       }
