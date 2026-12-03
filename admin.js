@@ -126,8 +126,10 @@
     const {data,error}=await client.from("portfolio_analytics_events").select("event_name,details,created_at").order("created_at",{ascending:false}).limit(1000);
     if(refresh)refresh.disabled=false;
     if(error){recent.textContent="Analytics unavailable: "+error.message+" — ensure the analytics SQL and admin read policy are applied.";return;}
-    const rows=data||[],now=new Date(),today=now.toLocaleDateString();
-    const dayRows=rows.filter(r=>new Date(r.created_at).toLocaleDateString()===today);
+    const rows=data||[],now=new Date(),todayKey=now.toLocaleDateString();
+    const keyDate=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+    const today=keyDate(now);
+    const dayRows=rows.filter(r=>keyDate(r.created_at)===today);
     const monthCutoff=new Date(now);monthCutoff.setDate(now.getDate()-30);
     const monthRows=rows.filter(r=>new Date(r.created_at)>=monthCutoff);
     const visits=rows.filter(r=>r.event_name==="page_view"),todayVisits=dayRows.filter(r=>r.event_name==="page_view"),monthVisits=monthRows.filter(r=>r.event_name==="page_view"),interactions=rows.filter(r=>r.event_name==="project_interaction");
@@ -135,6 +137,16 @@
     if(todayEl)todayEl.textContent=todayVisits.length;
     if(monthEl)monthEl.textContent=monthVisits.length;
     if(clicksEl)clicksEl.textContent=interactions.length;
+    const uniqueEl=document.getElementById("analytics-unique");
+    if(uniqueEl)uniqueEl.textContent="Estimated unique visitors (30 days): "+new Set(monthVisits.map(r=>r.details?.visitor_id).filter(Boolean)).size+" tracked IDs. Existing events without visitor IDs aren't included.";
+    const chart=document.getElementById("analytics-chart");
+    if(chart){
+      chart.replaceChildren();
+      const dayKeys=[];for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);dayKeys.push(keyDate(d));}
+      const counts=dayKeys.map(k=>monthVisits.filter(r=>keyDate(r.created_at)===k&&r.event_name==="page_view").length);
+      const max=Math.max(1,...counts);
+      dayKeys.forEach((k,i)=>{const col=document.createElement("div");col.className="analytics-bar-col";const bar=document.createElement("div");bar.className="analytics-bar";bar.style.height=Math.max(4,counts[i]/max*100)+"%";bar.title=counts[i]+" page views";bar.setAttribute("role","img");bar.setAttribute("aria-label",k+": "+counts[i]+" page views");const val=document.createElement("span");val.textContent=counts[i];const lab=document.createElement("small");lab.textContent=k.slice(5);col.append(val,bar,lab);chart.append(col);});
+    }
     recent.replaceChildren();
     if(!rows.length){recent.textContent="No recorded events yet. Visit the public portfolio after deploying analytics to create a test event.";return;}
     rows.slice(0,12).forEach(row=>{
