@@ -221,7 +221,8 @@
         project_url: document.getElementById("project-url").value.trim() || null,
         image_url: imageUrl,
         is_published: document.getElementById("is-published").checked,
-        is_featured: document.getElementById("is-featured").checked
+        is_featured: document.getElementById("is-featured").checked,
+        gallery_images: galleryImages
       };
       const result = id
         ? await client.from("projects").update(payload).eq("id", id)
