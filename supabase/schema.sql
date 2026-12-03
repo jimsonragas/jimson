@@ -17,6 +17,7 @@ alter table public.projects add column if not exists category text not null defa
 alter table public.projects add column if not exists project_status text not null default 'Completed';
 alter table public.projects add column if not exists image_url text;
 alter table public.projects add column if not exists is_published boolean not null default true;
+alter table public.projects add column if not exists is_featured boolean not null default false;
 
 alter table public.projects enable row level security;
 
