@@ -50,7 +50,7 @@
       <span></span><span></span><span></span>
     </button>
 
-    <ul class="nav-links" role="menu" aria-hidden="true">
+    <ul class="nav-links" aria-hidden="false">
       <li role="none"><a role="menuitem" href="#hero">Home</a></li>
       <li role="none"><a role="menuitem" href="#skills">About</a></li>
       <li role="none"><a role="menuitem" href="#skills">Skills</a></li>
@@ -83,7 +83,7 @@
 
         <!-- hero photo: responsive picture element (upload images/photo-hero-*.png and fallback jpg/png) -->
         <picture>
-          <img class="hero-photo" src="profile.png" alt="Jimson D. Ragas — headshot" loading="lazy" width="360" height="420">
+          <img class="hero-photo" src="profile.png" alt="Jimson D. Ragas — headshot" loading="eager" fetchpriority="high" width="360" height="420">
         </picture>
 
        
