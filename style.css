@@ -954,3 +954,18 @@ nav .nav-inner{justify-content:flex-start}
 .nav-links{flex:initial;justify-content:flex-start;gap:clamp(14px,2.3vw,34px);margin:0;min-width:0}
 .nav-cta{margin-left:auto;flex-shrink:0}
 @media(max-width:900px){nav .nav-inner{flex-wrap:nowrap}.nav-links{flex:initial}}
+
+/* Final accessibility and light/dark navbar contrast polish */
+html[data-theme="dark"] nav{background:rgba(13,25,36,.9);border-bottom-color:rgba(224,190,126,.12)}
+html[data-theme="dark"] nav.open .nav-links{background:#172635;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] nav.open .nav-links a{color:#edf2f7}
+html[data-theme="light"] nav{background:rgba(250,252,253,.94);border-bottom-color:rgba(15,35,50,.1)}
+html[data-theme="light"] .nav-links a{color:#354454}
+html[data-theme="light"] .nav-links a:hover,html[data-theme="light"] .nav-links a:focus-visible{color:#9a702f}
+html[data-theme="light"] .theme-toggle{color:#1e293b;border-color:#aab6c2;background:rgba(255,255,255,.7)}
+html[data-theme="light"] .nav-cta{background:#0d7885;color:#fff}
+html[data-theme="light"] nav.open .nav-links{background:#fff;border:1px solid #d8e0e6}
+html[data-theme="light"] nav.open .nav-links a{color:#243443}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #e2bd78;outline-offset:3px}
+.nav-links a{white-space:nowrap}
+@media(max-width:900px){nav .nav-inner{min-width:0}.nav-cta{white-space:nowrap}.nav-links{max-width:100%}}
