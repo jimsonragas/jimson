@@ -66,6 +66,17 @@
         <div class="list-heading"><h2>Saved projects</h2><button id="refresh" class="secondary">Refresh</button></div>
         <div id="project-list" class="project-list"><p class="muted">Loading projects…</p></div>
       </section>
+      <section class="panel analytics-panel">
+        <div class="list-heading"><div><h2>Portfolio analytics</h2><p class="muted">Anonymous page visits and project interactions</p></div><button id="analytics-refresh" class="secondary" type="button">Refresh analytics</button></div>
+        <div class="analytics-grid">
+          <article class="analytics-stat"><span>Total visits</span><strong id="analytics-total">—</strong></article>
+          <article class="analytics-stat"><span>Today</span><strong id="analytics-today">—</strong></article>
+          <article class="analytics-stat"><span>Last 30 days</span><strong id="analytics-month">—</strong></article>
+          <article class="analytics-stat"><span>Project interactions</span><strong id="analytics-clicks">—</strong></article>
+        </div>
+        <h3>Recent events</h3><div id="analytics-recent" class="analytics-recent"><p class="muted">Sign in to load analytics.</p></div>
+        <p id="analytics-status" class="status" role="status" aria-live="polite"></p>
+      </section>
       <p class="footnote">Keep Supabase Row Level Security enabled. Only public portfolio images belong in the public image bucket; do not upload confidential client drawings or personal information.</p>
     </section>
   </main>
