@@ -198,3 +198,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+
+/* Motion enhancements: progress bar, subtle pointer parallax, dynamic-card hover */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('role','presentation');
+  document.body.appendChild(progress);
+  let ticking = false;
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0) + '%';
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(updateProgress); ticking = true; } }, {passive:true});
+  updateProgress();
+
+  const hero = document.querySelector('.hero');
+  if (hero && !reduceMotion && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    hero.addEventListener('pointermove', event => {
+      const rect = hero.getBoundingClientRect();
+      hero.style.setProperty('--spot-x', ((event.clientX-rect.left)/rect.width*100).toFixed(1)+'%');
+      hero.style.setProperty('--spot-y', ((event.clientY-rect.top)/rect.height*100).toFixed(1)+'%');
+    }, {passive:true});
+    hero.addEventListener('pointerleave', () => {hero.style.setProperty('--spot-x','55%');hero.style.setProperty('--spot-y','40%');});
+  }
+
+  // Supabase-loaded project cards arrive asynchronously; delegate hover polish safely.
+  document.querySelector('.project-cards')?.addEventListener('pointerover', event => {
+    const card = event.target.closest('.project-card');
+    if (card && !reduceMotion && matchMedia('(hover:hover)').matches) card.classList.add('pointer-hover');
+  });
+  document.querySelector('.project-cards')?.addEventListener('pointerout', event => {
+    const card = event.target.closest('.project-card');
+    if (card && !card.contains(event.relatedTarget)) card.classList.remove('pointer-hover');
+  });
+})();
