@@ -111,9 +111,7 @@
       header.append(make("h3","project-title",title));
       if(project.contract_value)header.append(make("span","project-contract",project.contract_value));
       body.append(header);
-      if(project.category||project.project_status){const tags=make("div","project-taxonomy");if(project.category)tags.append(make("span","project-category-tag",project.category));if(project.project_status)tags.append(make("span","project-status-tag",project.project_status));body.append(tags);}
-      if(project.location)body.append(make("p","project-loc","📍 "+project.location));
-      if(project.description)body.append(make("p","project-desc",project.description));
+      // Category, status, location, and description are shown in the details dialog only.
       const detailButton=make("button","project-detail-button","View Project Details");detailButton.type="button";detailButton.addEventListener("click",()=>openDetails(project));body.append(detailButton);
       const fileUrl=safeHttpUrl(project.project_url);
       if(fileUrl&&!/\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(fileUrl)){
