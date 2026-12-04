@@ -351,3 +351,14 @@ document.addEventListener('DOMContentLoaded', () => {
  hud.innerHTML='';
  frame.append(hud);
 })();
+
+
+/* CAD-style construction strokes: progressively trace schematic paths, safely respecting reduced motion */
+(() => {
+ const svg=document.querySelector('#hero .blueprint-overlay svg');
+ if(!svg||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const paths=[...svg.querySelectorAll('.bp-line path')];
+ paths.forEach((p,i)=>{
+  try{const len=p.getTotalLength();p.style.setProperty('--trace-length',String(Math.ceil(len)));p.style.setProperty('--trace-delay',(i*.7)+'s');p.classList.add('bp-trace');}catch(_){ }
+ });
+})();
