@@ -1256,3 +1256,7 @@ body{isolation:isolate}
 .bp-line path{vector-effect:non-scaling-stroke}
 .bp-dot{fill:#d8b879;filter:drop-shadow(0 0 5px rgba(216,184,121,.7));opacity:.8}
 
+
+
+/* Remove the FIELD / DESIGN / DELIVERY decorative hero badge */
+#hero .hero-text::after{content:none!important;display:none!important}
