@@ -294,3 +294,17 @@ document.addEventListener('DOMContentLoaded', () => {
     addEventListener('pointerleave',()=>halo.style.opacity='0');
   }
 })();
+
+
+/* Pointer tilt is progressive enhancement and disabled for touch/reduced motion */
+(() => {
+ if(!matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;
+ const cards=document.querySelectorAll('#skills .skill-card,.sw-card,.project-card');
+ cards.forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   card.style.transform='perspective(900px) translateY(-4px) rotateX('+((.5-y)*2.2)+'deg) rotateY('+((x-.5)*2.6)+'deg)';
+  });
+  card.addEventListener('pointerleave',()=>{card.style.transform=''});
+ });
+})();
