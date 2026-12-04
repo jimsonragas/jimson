@@ -1241,3 +1241,10 @@ body{isolation:isolate}
 
 /* Keep profile photo HUD purely visual: no text or telemetry labels */
 #hero .profile-hud .hud-tag,#hero .profile-hud .hud-readout{display:none!important}
+
+
+/* Prevent italic gradient heading glyphs from being clipped at their right edge */
+.section-heading{overflow:visible!important;padding-right:.14em;max-width:100%;text-wrap:balance}
+.section-heading .alt{display:inline-block;overflow:visible!important;padding-right:.13em;margin-right:-.13em}
+.contact-section .section-heading{padding-right:.16em}
+@media(max-width:700px){.section-heading{padding-right:.18em}.section-heading .alt{padding-right:.16em;margin-right:-.16em}}
