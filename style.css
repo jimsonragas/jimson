@@ -1237,3 +1237,7 @@ body{isolation:isolate}
 
 /* Remove the older gold profile caption behind the new HUD label */
 #hero .hero-photo-frame::before{content:none!important;display:none!important}
+
+
+/* Keep profile photo HUD purely visual: no text or telemetry labels */
+#hero .profile-hud .hud-tag,#hero .profile-hud .hud-readout{display:none!important}
