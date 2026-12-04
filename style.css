@@ -1260,3 +1260,8 @@ body{isolation:isolate}
 
 /* Remove the FIELD / DESIGN / DELIVERY decorative hero badge */
 #hero .hero-text::after{content:none!important;display:none!important}
+
+
+/* Preserve descenders (g, j, y, p) in serif section titles */
+.section-heading{line-height:1.22!important;padding-bottom:.12em!important;overflow:visible!important}
+.section-heading .alt{line-height:inherit!important;padding-bottom:.1em!important;vertical-align:baseline}
