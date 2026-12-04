@@ -1038,3 +1038,14 @@ html[data-theme="light"] nav.open .nav-links a{color:#243443}
 #experience .tc-badge.past{background:rgba(224,190,126,.07);border:1px solid rgba(224,190,126,.2);color:#d9bd83}
 @media(max-width:600px){#experience .timeline-item{gap:.8rem}#experience .timeline-num{width:42px;height:42px;font-size:.68rem}#experience .timeline::before{left:21px}#experience .timeline-card{padding:1.15rem 1.15rem}#experience .tc-header{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){#experience .timeline-card,#experience .timeline-num{transition:none}}
+
+
+/* Fix skills readability specifically in light theme; retain the established palette */
+html[data-theme="light"] #skills .skill-card{background:linear-gradient(145deg,rgba(0,180,200,.035),transparent 42%),#eaf0f3!important;border:1px solid #cbd8df!important;color:#20313e!important;box-shadow:0 12px 30px rgba(18,38,52,.08)!important}
+html[data-theme="light"] #skills .skill-card h3{color:#172b3a!important}
+html[data-theme="light"] #skills .skill-card p{color:#526574!important}
+html[data-theme="light"] #skills .skill-icon-wrap{background:#fff!important;border:1px solid #d2dfe6!important}
+html[data-theme="light"] #skills .skill-pills{border-top-color:#d0dce3!important}
+html[data-theme="light"] #skills .skill-pill{background:#f7fafb!important;border:1px solid #d0dce3!important;color:#7d5c27!important}
+html[data-theme="light"] #skills .skill-pill:hover{background:#fff!important;border-color:#9e7a3e!important;color:#65491d!important}
+html[data-theme="light"] #skills .skill-card::after{opacity:.12}
