@@ -1219,3 +1219,17 @@ body{isolation:isolate}
 @keyframes bpDash{to{stroke-dashoffset:-420}}
 @media(max-width:900px){.blueprint-overlay{opacity:.22;mask-image:linear-gradient(90deg,transparent,black 35%,black)}.bp-line{animation-duration:50s}}
 @media(prefers-reduced-motion:reduce){.bp-line{animation:none}#nav .nav-links a::after{transition:none}}
+
+
+/* Holographic profile HUD accents */
+#hero .hero-photo-frame{position:relative}
+.profile-hud{position:absolute;inset:0;z-index:4;pointer-events:none;color:#72e7ef;font:500 9px/1.4 'Courier New',monospace;letter-spacing:.16em;text-shadow:0 0 8px rgba(0,210,230,.45);overflow:hidden}
+.hud-tag{position:absolute;padding:5px 8px;border:1px solid rgba(0,205,220,.32);background:rgba(4,17,29,.48);backdrop-filter:blur(5px)}
+.hud-top{top:14px;left:14px}.hud-side{right:12px;top:50%;writing-mode:vertical-rl;transform:translateY(-50%);font-size:8px}
+.hud-cross{position:absolute;font-size:17px;opacity:.7}.hud-cross-a{left:9%;top:27%}.hud-cross-b{right:13%;bottom:25%}
+.hud-ring{position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(0,205,220,.18);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:inset 0 0 30px rgba(0,205,220,.035),0 0 22px rgba(0,205,220,.04)}
+.hud-ring::before,.hud-ring::after{content:"";position:absolute;inset:9%;border:1px dashed rgba(216,184,121,.22);border-radius:50%}.hud-ring::after{inset:20%;border-color:rgba(0,205,220,.22)}
+.hud-readout{position:absolute;bottom:14px;left:14px;display:grid;gap:3px;padding:8px 10px;border-left:2px solid #00b4c8;background:linear-gradient(90deg,rgba(3,15,25,.72),transparent);font-size:8px}
+.hud-readout i{font-style:normal;color:#d8b879;font-size:7px}.hud-readout b{font-size:10px;letter-spacing:.12em}.hud-readout small{color:rgba(114,231,239,.7);font-size:7px}
+@media(max-width:700px){.profile-hud{opacity:.68}.hud-side{font-size:6px}.hud-readout{bottom:8px;left:8px}.hud-top{top:8px;left:8px}}
+@media(prefers-reduced-motion:reduce){.profile-hud *{animation:none!important}}
