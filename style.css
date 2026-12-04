@@ -1197,3 +1197,25 @@ body{isolation:isolate}
 @keyframes heroScan{0%,12%{transform:translateY(-120%);opacity:0}20%{opacity:.7}58%{opacity:.4}70%,100%{transform:translateY(420%);opacity:0}}
 @media(max-width:700px){#hero .hero-cinematic-photo{animation-delay:.05s}#hero .hero-scanline{animation-duration:10s}}
 @media(prefers-reduced-motion:reduce){#hero .hero-cinematic-text,#hero .hero-cinematic-photo,#hero .hero-word::after,#hero .hero-scanline{animation:none!important;opacity:1;transform:none}}
+
+
+/* Command-center finish: interactive blueprint traces, section telemetry and glass details */
+:root{--cc-line:rgba(0,180,200,.16);--cc-gold:rgba(216,184,121,.28)}
+.hero{background-image:radial-gradient(ellipse at var(--spot-x,72%) var(--spot-y,35%),rgba(0,180,200,.13),transparent 34%),radial-gradient(ellipse at 14% 84%,rgba(216,184,121,.075),transparent 32%),linear-gradient(rgba(0,180,200,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,200,.035) 1px,transparent 1px)!important;background-size:auto,auto,36px 36px,36px 36px!important}
+.blueprint-overlay{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;mask-image:linear-gradient(90deg,transparent 0%,black 45%,black 100%);overflow:hidden}
+.blueprint-overlay svg{width:100%;height:100%;display:block}
+.bp-faint{stroke:rgba(0,180,200,.13);stroke-width:.7;stroke-dasharray:2 8}
+.bp-line{fill:none;stroke:rgba(216,184,121,.23);stroke-width:1.15;stroke-dasharray:5 7;animation:bpDash 32s linear infinite}
+.bp-dot{fill:#d8b879;filter:drop-shadow(0 0 4px rgba(216,184,121,.65));opacity:.7}
+#hero .hero-inner{z-index:2}
+#nav .nav-links a{position:relative;transition:color .25s}
+#nav .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:linear-gradient(90deg,#00b4c8,#d8b879);transition:right .28s}
+#nav .nav-links a:hover::after,#nav .nav-links a:focus-visible::after{right:0}
+.section:not(#hero)>.container::before{width:54px;background:linear-gradient(90deg,#d8b879,#00b4c8);box-shadow:0 0 14px rgba(0,180,200,.12)}
+#skills .skill-card,#experience .timeline-card,.sw-card,.project-card,.form-card{backdrop-filter:blur(8px)}
+#experience .timeline-card{border-color:rgba(216,184,121,.14);transition:border-color .3s,box-shadow .3s,transform .3s}
+#experience .timeline-card:hover{border-color:rgba(216,184,121,.42);box-shadow:0 18px 40px rgba(0,0,0,.22),0 0 18px rgba(216,184,121,.07)}
+#contact .form-card{border:1px solid rgba(216,184,121,.2);box-shadow:0 20px 60px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)}
+@keyframes bpDash{to{stroke-dashoffset:-420}}
+@media(max-width:900px){.blueprint-overlay{opacity:.22;mask-image:linear-gradient(90deg,transparent,black 35%,black)}.bp-line{animation-duration:50s}}
+@media(prefers-reduced-motion:reduce){.bp-line{animation:none}#nav .nav-links a::after{transition:none}}
