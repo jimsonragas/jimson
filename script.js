@@ -327,3 +327,17 @@ document.addEventListener('DOMContentLoaded', () => {
     frame.append(scan);
   }
 })();
+
+
+/* Interactive 3D blueprint parallax: subtle, pointer-only and accessibility-aware */
+(() => {
+ const hero=document.querySelector('#hero'), overlay=hero?.querySelector('.blueprint-overlay'), svg=overlay?.querySelector('svg');
+ if(!hero||!overlay||!svg||!matchMedia('(pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ svg.style.transformOrigin='50% 50%';
+ let raf=0,tx=0,ty=0;
+ hero.addEventListener('pointermove',e=>{
+  const r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5);ty=((e.clientY-r.top)/r.height-.5);
+  if(!raf)raf=requestAnimationFrame(()=>{svg.style.transform='perspective(1100px) rotateY('+(-tx*3.2)+'deg) rotateX('+(ty*2.4)+'deg) scale(1.035)';overlay.style.opacity='.48';raf=0});
+ },{passive:true});
+ hero.addEventListener('pointerleave',()=>{svg.style.transform='';overlay.style.opacity='';},{passive:true});
+})();
