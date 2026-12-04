@@ -1085,3 +1085,34 @@ html[data-theme="light"] body #skills .skills-grid>.skill-card.reveal,html[data-
 html[data-theme="light"] body #skills .skill-card .skill-title-row h3,html[data-theme="light"] body #skills .skill-card h3{color:#f1f5f9!important;}
 html[data-theme="light"] body #skills .skill-card p{color:#b7c3cf!important;}
 html[data-theme="light"] body #skills .skill-card .skill-pill{background:rgba(0,180,200,.065)!important;color:#b9d5dc!important;border-color:rgba(0,180,200,.22)!important;}
+
+
+/* Premium Skills card finish, visually aligned with Experience timeline cards */
+#skills .skills-head{max-width:760px;margin-bottom:2.4rem}
+#skills .skills-intro{max-width:680px;line-height:1.75;color:#b7c6d1}
+#skills .skills-grid{gap:18px;align-items:stretch}
+#skills .skill-card{position:relative;display:flex;flex-direction:column;min-height:100%;padding:1.55rem 1.7rem;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,rgba(0,180,200,.035),transparent 38%),#172635!important;border:1px solid rgba(255,255,255,.085)!important;box-shadow:0 12px 32px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.025)!important;color:#edf2f7!important;transition:transform .32s ease,border-color .3s ease,box-shadow .32s ease!important}
+#skills .skill-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:linear-gradient(transparent,rgba(0,180,200,.52),rgba(224,190,126,.48),transparent);opacity:.7}
+#skills .skill-card::after{content:"";position:absolute;right:0;bottom:0;width:112px;height:76px;opacity:.045;pointer-events:none;background-image:linear-gradient(rgba(0,180,200,.9) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,200,.9) 1px,transparent 1px);background-size:14px 14px;mask-image:linear-gradient(135deg,transparent,black)}
+#skills .skill-card:hover{transform:translateY(-4px)!important;border-color:rgba(224,190,126,.38)!important;box-shadow:0 18px 42px rgba(0,0,0,.25),0 0 0 1px rgba(224,190,126,.035)!important}
+#skills .skill-icon-wrap{width:56px;height:56px;border-radius:14px;background:#223445!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:inset 0 1px rgba(255,255,255,.04);margin-bottom:1.15rem}
+#skills .skill-title-row{display:flex;align-items:flex-start;gap:10px}
+#skills .skill-title-row h3{font-size:1.04rem;line-height:1.45;letter-spacing:-.015em;color:#f1f5f9!important}
+#skills .skill-dot{flex:0 0 7px;width:7px;height:7px;margin-top:.55rem;border-radius:50%;background:#d9b875;box-shadow:0 0 0 4px rgba(217,184,117,.08)}
+#skills .skill-divider{border:0;border-top:1px solid rgba(255,255,255,.09);margin:14px 0}
+#skills .skill-card p{font-size:.9rem;line-height:1.75;color:#b7c3cf!important}
+#skills .skill-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:1.15rem;border-top:1px solid rgba(255,255,255,.09)}
+#skills .skill-pill{border-radius:999px;padding:5px 10px;font-size:.67rem;letter-spacing:.015em;background:rgba(0,180,200,.065)!important;border:1px solid rgba(0,180,200,.22)!important;color:#b9d5dc!important}
+/* Keep this section dark in either theme; cards echo the Experience palette */
+html[data-theme="light"] #skills,html[data-theme="light"] #skills.section,html[data-theme="light"] #skills.section.bg-light{background:#101e2b!important;color:#edf2f7!important}
+html[data-theme="light"] #skills .section-heading{color:#f1f5f9!important}
+html[data-theme="light"] #skills .skills-intro{color:#b7c6d1!important}
+html[data-theme="light"] #skills .section-label{color:#d8b879!important}
+html[data-theme="light"] #skills .skill-card,html[data-theme="light"] body #skills .skills-grid>.skill-card.reveal{background:linear-gradient(145deg,rgba(0,180,200,.035),transparent 38%),#172635!important;border:1px solid rgba(255,255,255,.085)!important;color:#edf2f7!important}
+html[data-theme="light"] #skills .skill-card h3{color:#f1f5f9!important}
+html[data-theme="light"] #skills .skill-card p{color:#b7c3cf!important}
+html[data-theme="light"] #skills .skill-icon-wrap{background:#223445!important;border-color:rgba(255,255,255,.08)!important}
+html[data-theme="light"] #skills .skill-pills{border-top-color:rgba(255,255,255,.09)!important}
+html[data-theme="light"] #skills .skill-pill{background:rgba(0,180,200,.065)!important;border-color:rgba(0,180,200,.22)!important;color:#b9d5dc!important}
+@media(max-width:600px){#skills .skill-card{padding:1.2rem 1.15rem}#skills .skill-icon-wrap{width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){#skills .skill-card{transition:none!important}}
