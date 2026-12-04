@@ -1009,3 +1009,32 @@ html[data-theme="light"] nav.open .nav-links a{color:#243443}
 .sw-card:hover .sw-category{opacity:1}
 @media(max-width:900px){.sw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sw-card{min-height:132px;padding:18px 12px}.sw-category{font-size:.56rem}}
+
+
+/* Experience timeline polish: align with the restored engineering portfolio */
+#experience .exp-head{max-width:760px;margin-bottom:2.4rem}
+#experience .exp-subline{max-width:680px;line-height:1.75}
+#experience .exp-stats{gap:14px;margin-bottom:2.6rem}
+#experience .exp-stat{position:relative;overflow:hidden;border-radius:14px}
+#experience .exp-stat::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90%,transparent,rgba(224,190,126,.72),transparent)}
+#experience .timeline{padding:4px 0 4px 2px}
+#experience .timeline::before{left:27px;width:1px;background:linear-gradient(to bottom,rgba(224,190,126,.65),rgba(0,180,200,.28),transparent)}
+#experience .timeline-item{gap:1.35rem;margin-bottom:1.65rem}
+#experience .timeline-num{width:56px;height:56px;background:#172635;border:1px solid rgba(224,190,126,.58);color:#e0be7e;box-shadow:0 0 0 5px rgba(224,190,126,.045);font-size:.76rem;letter-spacing:.04em}
+#experience .timeline-item:first-child .timeline-num{background:linear-gradient(145deg,#203847,#172635);color:#e7c982;border-color:#e0be7e}
+#experience .timeline-card{position:relative;border-radius:17px;padding:1.55rem 1.7rem;background:linear-gradient(145deg,rgba(0,180,200,.035),transparent 38%),#172635;border-color:rgba(255,255,255,.085)}
+#experience .timeline-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:linear-gradient(transparent,rgba(0,180,200,.52),rgba(224,190,126,.48),transparent);opacity:.65}
+#experience .tc-header{align-items:center}
+#experience .tc-role{letter-spacing:-.015em}
+#experience .tc-date{font-size:.76rem;letter-spacing:.035em;color:#b7c6d1;margin:12px 0}
+#experience .tc-divider{border:0;border-top:1px solid rgba(255,255,255,.09);margin:14px 0}
+#experience .tc-list{line-height:1.75;color:#c8d3dc;padding-left:1.15rem}
+#experience .tc-list li{padding-left:.15rem;margin:.38rem 0}
+#experience .tc-list li::marker{color:#d9b875}
+#experience .tc-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.15rem}
+#experience .tc-pill{border:1px solid rgba(0,180,200,.22);background:rgba(0,180,200,.065);color:#b9d5dc;border-radius:999px;padding:5px 10px;font-size:.68rem;letter-spacing:.015em}
+#experience .tc-badge{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:7px 11px;white-space:nowrap}
+#experience .tc-badge.current{background:rgba(0,180,200,.12);border:1px solid rgba(0,180,200,.32);color:#8ddce3}
+#experience .tc-badge.past{background:rgba(224,190,126,.07);border:1px solid rgba(224,190,126,.2);color:#d9bd83}
+@media(max-width:600px){#experience .timeline-item{gap:.8rem}#experience .timeline-num{width:42px;height:42px;font-size:.68rem}#experience .timeline::before{left:21px}#experience .timeline-card{padding:1.15rem 1.15rem}#experience .tc-header{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){#experience .timeline-card,#experience .timeline-num{transition:none}}
