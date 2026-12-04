@@ -232,3 +232,21 @@ html[data-theme="light"] #projects .project-detail-button{color:#8b6528;border-c
 
 /* Detail-page navigation link styled consistently with the project action button */
 #projects a.project-detail-button{display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}
+
+
+/* Featured project emphasis and search controls polish */
+#projects .projects-head{max-width:780px;margin-bottom:28px}
+#projects .project-toolbar{display:grid;grid-template-columns:auto minmax(180px,1fr) auto minmax(160px,.55fr);align-items:center;gap:12px;padding:16px;margin:0 0 12px;border:1px solid rgba(224,190,126,.14);border-radius:16px;background:linear-gradient(135deg,rgba(0,180,200,.045),transparent 60%),#172635}
+#projects .project-search-label,#projects .project-filter-label{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#b9c9d6}
+#projects #project-search,#projects #project-category-filter{min-width:0;width:100%;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#101c29;color:#edf2f7;padding:11px 12px;font:inherit;font-size:.82rem;outline-offset:3px}
+#projects #project-search:focus,#projects #project-category-filter:focus{border-color:rgba(224,190,126,.55);outline:2px solid rgba(224,190,126,.18)}
+#projects .project-filter-count{color:#aebdca;font-size:.75rem;margin:0 0 18px}
+#projects .project-card.database-project.is-featured{border-color:rgba(224,190,126,.4);box-shadow:0 16px 42px rgba(0,0,0,.24),inset 0 1px rgba(224,190,126,.14)}
+#projects .project-card.database-project.is-featured .project-img::after{content:"";position:absolute;inset:0;border:1px solid rgba(224,190,126,.2);pointer-events:none}
+#projects .project-featured-badge{box-shadow:0 4px 14px rgba(224,190,126,.12);letter-spacing:.12em}
+html[data-theme="light"] #projects .project-toolbar{background:#f2f6f8;border-color:#dce5eb}
+html[data-theme="light"] #projects .project-search-label,html[data-theme="light"] #projects .project-filter-label{color:#526473}
+html[data-theme="light"] #projects #project-search,html[data-theme="light"] #projects #project-category-filter{background:#fff;color:#1c2a36;border-color:#d5e0e7}
+html[data-theme="light"] #projects .project-filter-count{color:#617282}
+@media(max-width:760px){#projects .project-toolbar{grid-template-columns:1fr 1fr}#projects .project-search-label,#projects .project-filter-label{grid-column:1/-1;margin-bottom:-8px}}
+@media(max-width:480px){#projects .project-toolbar{grid-template-columns:1fr;padding:13px}}
