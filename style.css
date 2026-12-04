@@ -1248,3 +1248,10 @@ body{isolation:isolate}
 .section-heading .alt{display:inline-block;overflow:visible!important;padding-right:.13em;margin-right:-.13em}
 .contact-section .section-heading{padding-right:.16em}
 @media(max-width:700px){.section-heading{padding-right:.18em}.section-heading .alt{padding-right:.16em;margin-right:-.16em}}
+
+
+/* Architectural/transport schematic replaces box-grid motif */
+.bp-faint{stroke:rgba(0,180,200,.17);stroke-width:.75;stroke-dasharray:3 9}
+.bp-line{fill:none;stroke:rgba(216,184,121,.34);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;animation:bpDash 28s linear infinite}
+.bp-line path{vector-effect:non-scaling-stroke}
+.bp-dot{fill:#d8b879;filter:drop-shadow(0 0 5px rgba(216,184,121,.7));opacity:.8}
