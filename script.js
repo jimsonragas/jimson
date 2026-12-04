@@ -308,3 +308,22 @@ document.addEventListener('DOMContentLoaded', () => {
   card.addEventListener('pointerleave',()=>{card.style.transform=''});
  });
 })();
+
+
+/* Cinematic hero entrance: staged reveal, lightweight HUD and blueprint shimmer */
+(() => {
+  const hero = document.querySelector('#hero');
+  if (!hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.classList.add('hero-cinematic-ready');
+  const text = hero.querySelector('.hero-text');
+  const photo = hero.querySelector('.hero-photo-wrap');
+  if (text) text.classList.add('hero-cinematic-text');
+  if (photo) photo.classList.add('hero-cinematic-photo');
+  const frame = hero.querySelector('.hero-photo-frame');
+  if (frame && !frame.querySelector('.hero-scanline')) {
+    const scan = document.createElement('span');
+    scan.className = 'hero-scanline';
+    scan.setAttribute('aria-hidden','true');
+    frame.append(scan);
+  }
+})();
