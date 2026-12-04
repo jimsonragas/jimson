@@ -279,3 +279,18 @@ document.addEventListener('DOMContentLoaded', () => {
   setMenuA11y();
   window.addEventListener('resize', setMenuA11y, {passive:true});
 })();
+
+
+/* Progressive enhancement: scroll progress and desktop ambient cursor halo */
+(() => {
+  if (document.querySelector('.fx-scroll-progress')) return;
+  const bar=document.createElement('div');bar.className='fx-scroll-progress';bar.setAttribute('aria-hidden','true');document.body.append(bar);
+  let ticking=false;
+  const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';ticking=false};
+  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});update();
+  if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
+    const halo=document.createElement('div');halo.className='fx-pointer-glow';halo.setAttribute('aria-hidden','true');document.body.append(halo);
+    addEventListener('pointermove',e=>{halo.style.left=e.clientX+'px';halo.style.top=e.clientY+'px';halo.style.opacity='1'},{passive:true});
+    addEventListener('pointerleave',()=>halo.style.opacity='0');
+  }
+})();
