@@ -1049,3 +1049,19 @@ html[data-theme="light"] #skills .skill-pills{border-top-color:#d0dce3!important
 html[data-theme="light"] #skills .skill-pill{background:#f7fafb!important;border:1px solid #d0dce3!important;color:#7d5c27!important}
 html[data-theme="light"] #skills .skill-pill:hover{background:#fff!important;border-color:#9e7a3e!important;color:#65491d!important}
 html[data-theme="light"] #skills .skill-card::after{opacity:.12}
+
+
+/* Match Skills & Strengths cards to the visual language of Experience timeline */
+#skills .skill-card{position:relative;overflow:hidden;border-radius:17px;padding:clamp(24px,2.6vw,32px);background:linear-gradient(145deg,rgba(0,180,200,.035),transparent 38%),#172635;border:1px solid rgba(255,255,255,.085);box-shadow:0 12px 32px rgba(0,0,0,.18);color:#edf2f7}
+#skills .skill-card::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:2px;background:linear-gradient(transparent,rgba(0,180,200,.52),rgba(224,190,126,.48),transparent);opacity:.65;transform:none}
+#skills .skill-card h3{color:#f1f5f9}
+#skills .skill-card p{color:#b7c3cf}
+#skills .skill-pills{border-top:1px solid rgba(255,255,255,.09)}
+#skills .skill-pill{background:rgba(0,180,200,.065);border:1px solid rgba(0,180,200,.22);color:#b9d5dc}
+#skills .skill-icon-wrap{background:#223445;border:1px solid rgba(255,255,255,.08)}
+html[data-theme="light"] #skills .skill-card{background:linear-gradient(145deg,rgba(0,180,200,.035),transparent 38%),#eaf0f3!important;border:1px solid #cbd8df!important;box-shadow:0 12px 30px rgba(18,38,52,.08)!important;color:#20313e!important}
+html[data-theme="light"] #skills .skill-card h3{color:#172b3a!important}
+html[data-theme="light"] #skills .skill-card p{color:#526574!important}
+html[data-theme="light"] #skills .skill-pills{border-top-color:#d0dce3!important}
+html[data-theme="light"] #skills .skill-pill{background:#f7fafb!important;border:1px solid #d0dce3!important;color:#7d5c27!important}
+html[data-theme="light"] #skills .skill-icon-wrap{background:#fff!important;border:1px solid #d2dfe6!important}
