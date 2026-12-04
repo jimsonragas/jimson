@@ -997,3 +997,15 @@ html[data-theme="light"] nav.open .nav-links a{color:#243443}
 .skill-pill:hover{transform:translateY(-2px);border-color:var(--teal);background:rgba(0,180,200,.09);}
 .skill-card:focus-within{outline:2px solid rgba(0,180,200,.35);outline-offset:3px;}
 @media(prefers-reduced-motion:reduce){.skill-card .skill-icon-wrap,.skill-pill{transition:none}}
+
+
+/* Software gallery refinement: balanced grid, consistent labels and blueprint edge */
+.sw-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sw-card{position:relative;min-height:142px;height:auto;gap:8px;padding:22px 16px;overflow:hidden;background:linear-gradient(145deg,rgba(0,180,200,.045),transparent 60%),#172635;border-color:rgba(255,255,255,.09)}
+.sw-card::before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(transparent,rgba(224,190,126,.65),transparent);opacity:.5}
+.sw-card img{max-width:52px;max-height:52px}
+.sw-name{font-weight:700;letter-spacing:.01em;color:#edf2f7}
+.sw-category{font-size:.62rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#d8b879;opacity:.82}
+.sw-card:hover .sw-category{opacity:1}
+@media(max-width:900px){.sw-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sw-card{min-height:132px;padding:18px 12px}.sw-category{font-size:.56rem}}
