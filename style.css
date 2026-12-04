@@ -1233,3 +1233,7 @@ body{isolation:isolate}
 .hud-readout i{font-style:normal;color:#d8b879;font-size:7px}.hud-readout b{font-size:10px;letter-spacing:.12em}.hud-readout small{color:rgba(114,231,239,.7);font-size:7px}
 @media(max-width:700px){.profile-hud{opacity:.68}.hud-side{font-size:6px}.hud-readout{bottom:8px;left:8px}.hud-top{top:8px;left:8px}}
 @media(prefers-reduced-motion:reduce){.profile-hud *{animation:none!important}}
+
+
+/* Remove the older gold profile caption behind the new HUD label */
+#hero .hero-photo-frame::before{content:none!important;display:none!important}
