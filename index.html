@@ -1,404 +1,82 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Portfolio of Jimson D. Ragas — Licensed Civil Engineer. Quantity surveying, cost estimation, project engineering, and remote-friendly professional services." />
-  <meta name="theme-color" content="#007a8a" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Jimson D. Ragas — Portfolio" />
-  <meta property="og:description" content="Licensed Civil Engineer — project engineering, quantity surveying, cost estimation, and remote professional services." />
-  <meta property="og:image" content="images/og/og-1200.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jimsonragas.github.io/jimson/" />
-
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:creator" content="@jimsonragas" />
-
-  <title>Jimson D. Ragas – Portfolio</title>
-
-  <!-- Preconnect & fonts -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jimson D. Ragas, Licensed Civil Engineer specializing in quantity surveying, cost estimation, project coordination, and construction documentation.">
+  <meta name="theme-color" content="#0d1924">
+  <meta property="og:title" content="Jimson D. Ragas — Civil Engineer">
+  <meta property="og:description" content="Quantity surveying, cost estimation, and project engineering.">
+  <meta property="og:image" content="images/og/og-1200.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jimsonragas.github.io/jimson/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Jimson D. Ragas — Civil Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,900;1,400&family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("jimson-theme")||"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
-  <!-- Stylesheet -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="projects.css">
-  <!-- JSON-LD Person (improves search & credibility) -->
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"Person",
-    "name":"Jimson D. Ragas",
-    "jobTitle":"Licensed Civil Engineer",
-    "url":"https://jimsonragas.github.io/jimson/",
-    "email":"mailto:jimsond.ragas@gmail.com",
-    "sameAs": []
-  }
-  </script>
+  <link rel="stylesheet" href="premium-enhancements.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jimson D. Ragas","jobTitle":"Licensed Civil Engineer","url":"https://jimsonragas.github.io/jimson/","email":"mailto:jimsond.ragas@gmail.com"}</script>
+  <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('jimson-theme')||'dark')}catch(e){}</script>
 </head>
 <body>
-
-<nav id="nav" aria-label="Primary navigation">
-  <div class="nav-inner">
-    
-    <button id="hamburger" class="hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <ul class="nav-links" aria-hidden="false">
-      <li><a href="#hero">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle dark mode">☾</button>
-    <a class="nav-cta" href="CV- RAGAS JIMSON D..pdf" download>↓ View Resume</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero" class="hero">
-  <div class="hero-inner">
-
-    <div class="hero-text reveal" id="about">
-      <h1 class="hero-title">Licensed Civil Engineer</h1>
-      <div class="hero-word">Jimson D. Ragas</div>
-      <p class="hero-eyebrow">Quantity Surveying · Estimation · Project Engineering</p>
-      <p class="hero-desc">
-        I bring a practical, detail-focused approach to supporting project teams—from reviewing plans and checking quantities to organizing technical information and keeping work requirements clear.
-      </p>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <nav id="nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="portfolio-brand" href="#hero" aria-label="Jimson Ragas home"><span class="brand-mark">JR</span><span><strong>Jimson D. Ragas</strong><small>Licensed Civil Engineer</small></span></a>
+      <button id="hamburger" class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <ul class="nav-links" aria-hidden="false"><li><a href="#about">About</a></li><li><a href="#skills">Expertise</a></li><li><a href="#softwares">Tools</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact</a></li></ul>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme" title="Toggle theme">☾</button>
+      <a class="nav-cta" href="CV- RAGAS JIMSON D..pdf" download>↓ Resume</a>
     </div>
+  </nav>
 
-    <div class="hero-photo-wrap reveal" aria-hidden="false">
-      <div class="hero-photo-frame">
-        <div class="hero-photo-bg" aria-hidden="true"></div>
-
-        <!-- hero photo: responsive picture element (upload images/photo-hero-*.png and fallback jpg/png) -->
-        <picture>
-          <img class="hero-photo" src="profile.png" alt="Jimson D. Ragas — headshot" loading="eager" fetchpriority="high" width="360" height="420">
-        </picture>
-
-       
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-inner">
+        <div class="hero-text reveal" id="about">
+          <p class="hero-eyebrow">Civil Engineering · Quantity Surveying · Estimation</p>
+          <h1 class="hero-title">Building clarity<br>into every <span class="alt">project.</span></h1>
+          <p class="hero-word">Jimson D. Ragas <span>— Licensed Civil Engineer</span></p>
+          <p class="hero-desc">I support construction teams with reliable quantity takeoffs, cost-conscious planning, clear technical documentation, and practical project coordination—from drawing review through site delivery.</p>
+          <div class="hero-proofline"><span>6+ years across engineering &amp; client service</span><i></i><span>Detail-focused · Collaborative · Remote-ready</span></div>
+          <div class="hero-btns"><a class="btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn-outline" href="#contact">Let’s connect</a></div>
         </div>
-
-       
-
-  </div>
-</section>
-
-
-<div class="expertise-strip" aria-label="Areas of expertise"><div><span>⌂</span>Project Engineering</div><div><span>▦</span>Quantity Takeoff &amp; Estimation</div><div><span>▤</span>Planning &amp; Scheduling</div><div><span>▱</span>Construction Documentation</div><div><span>⌘</span>Technical Drawings</div></div>
-
-<!-- SKILLS -->
-<section id="skills" class="section bg-light">
-  <div class="container">
-    <div class="skills-head reveal">
-      <p class="section-label">What I Bring</p>
-      <h2 class="section-heading">Technical Skills &amp; <span class="alt">Strengths</span></h2>
-      <p class="skills-intro">Practical engineering, planning, documentation, and communication skills developed across construction and customer-facing work.</p>
-    </div>
-
-    <div class="skills-grid">
-      <div class="skill-card reveal">
-        <div class="skill-icon-wrap">
-          <img src="expertise.jpg" alt="" class="skill-icon-img" loading="lazy">
-        </div>
-        <div class="skill-title-row"><span class="skill-dot"></span><h3>Quantity Surveying &amp; Estimation</h3></div>
-        <hr class="skill-divider">
-        <p>Quantity takeoffs, BOQ preparation, cost estimating, drawing interpretation, and reviewing construction quantities and specifications.</p>
-        <div class="skill-pills" aria-label="Key skills"><span class="skill-pill">Quantity Takeoff</span><span class="skill-pill">BOQ</span><span class="skill-pill">Cost Estimation</span><span class="skill-pill">Plan Reading</span></div>
+        <div class="hero-photo-wrap reveal"><div class="hero-photo-frame"><img class="hero-photo" src="profile.png" alt="Portrait of Jimson D. Ragas" width="360" height="420" fetchpriority="high"></div></div>
       </div>
+      <div class="blueprint-overlay" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor"><path d="M80 560h360V300h300v-160h350M440 560V430h240v-90h240v-200M170 560V390h170M740 300h190v100h180M80 220h250v80h110M980 140v-70h110v70"/><path d="M80 590h1010M460 270v330M720 120v180M930 340v240" stroke-dasharray="5 8"/></g><g fill="currentColor"><circle cx="440" cy="300" r="5"/><circle cx="740" cy="300" r="5"/><circle cx="930" cy="400" r="5"/></g></svg></div>
+    </section>
 
-      <div class="skill-card reveal">
-        <div class="skill-icon-wrap">
-          <img src="design.jpg" alt="" class="skill-icon-img" loading="lazy">
-        </div>
-        <div class="skill-title-row"><span class="skill-dot"></span><h3>Planning &amp; Project Coordination</h3></div>
-        <hr class="skill-divider">
-        <p>Schedule and resource monitoring, progress tracking, accomplishment reporting, documentation, and coordination with project teams and suppliers.</p>
-        <div class="skill-pills" aria-label="Key skills"><span class="skill-pill">Scheduling</span><span class="skill-pill">Progress Tracking</span><span class="skill-pill">Resources</span><span class="skill-pill">Reporting</span></div>
+    <div class="expertise-strip" aria-label="Areas of expertise"><div><span>⌂</span>Project Engineering</div><div><span>▦</span>Quantity Takeoff &amp; Estimation</div><div><span>▤</span>Planning &amp; Reporting</div><div><span>◈</span>Site Coordination</div></div>
+
+    <section id="skills" class="section bg-light"><div class="container">
+      <div class="skills-head reveal"><p class="section-label">Core capabilities</p><h2 class="section-heading">Technical skills <span class="alt">&amp; strengths</span></h2><p class="skills-intro">Practical engineering support grounded in accurate measurement, organized project controls, and dependable communication.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card reveal"><div class="skill-icon-wrap"><img src="expertise.jpg" alt="" class="skill-icon-img" loading="lazy"></div><p class="skill-kicker">01 / Commercial</p><div class="skill-title-row"><span class="skill-dot"></span><h3>Quantity Surveying &amp; Cost Estimation</h3></div><p>Translate drawings and specifications into dependable quantities, BOQs, and cost information that help teams plan materials, budgets, and scope with confidence.</p><div class="skill-pills"><span class="skill-pill">Quantity Takeoff</span><span class="skill-pill">BOQ Preparation</span><span class="skill-pill">Cost Estimation</span><span class="skill-pill">Drawing Review</span><span class="skill-pill">Specification Checks</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon-wrap"><img src="design.jpg" alt="" class="skill-icon-img" loading="lazy"></div><p class="skill-kicker">02 / Delivery</p><div class="skill-title-row"><span class="skill-dot"></span><h3>Project Engineering &amp; Coordination</h3></div><p>Keep day-to-day project information actionable through schedule and resource tracking, progress reporting, site follow-up, and clear coordination with project partners.</p><div class="skill-pills"><span class="skill-pill">Schedule Tracking</span><span class="skill-pill">Resource Planning</span><span class="skill-pill">Progress Reporting</span><span class="skill-pill">Site Coordination</span><span class="skill-pill">Quality &amp; Safety</span></div></article>
+        <article class="skill-card reveal"><div class="skill-icon-wrap"><img src="skills.jpg" alt="" class="skill-icon-img" loading="lazy"></div><p class="skill-kicker">03 / Professional</p><div class="skill-title-row"><span class="skill-dot"></span><h3>Documentation &amp; Communication</h3></div><p>Bring structure and a service mindset to technical records, team communication, customer interactions, and remote collaboration.</p><div class="skill-pills"><span class="skill-pill">Technical Documentation</span><span class="skill-pill">Excel &amp; Sheets</span><span class="skill-pill">Team Communication</span><span class="skill-pill">Customer Support</span><span class="skill-pill">Time Management</span></div></article>
       </div>
+    </div></section>
 
-      <div class="skill-card reveal">
-        <div class="skill-icon-wrap">
-          <img src="skills.jpg" alt="" class="skill-icon-img" loading="lazy">
-        </div>
-        <div class="skill-title-row"><span class="skill-dot"></span><h3>Communication &amp; Digital Content</h3></div>
-        <hr class="skill-divider">
-        <p>Customer chat support, clear written communication, time management, adaptability, and graphic design for visual content and presentations.</p>
-        <div class="skill-pills" aria-label="Key skills"><span class="skill-pill">Customer Support</span><span class="skill-pill">Communication</span><span class="skill-pill">Graphic Design</span><span class="skill-pill">Presentations</span></div>
-      </div>
-    </div>
-  </div>
-</section>
+    <section id="softwares" class="section"><div class="container reveal"><div class="sw-head"><p class="section-label">Digital toolkit</p><h2 class="section-heading">Software &amp; <span class="alt">applications</span></h2><p class="skills-intro">Tools used to measure, review, document, coordinate, and present project work.</p></div><div class="sw-grid">
+      <div class="sw-card"><img src="autocad.png" alt="" loading="lazy"><div class="sw-name">AutoCAD</div><span class="sw-category">CAD &amp; DRAFTING</span></div><div class="sw-card"><img src="bluebeam.png" alt="" loading="lazy"><div class="sw-name">Bluebeam Revu</div><span class="sw-category">PLAN REVIEW</span></div><div class="sw-card"><img src="planswift.jpg" alt="" loading="lazy"><div class="sw-name">PlanSwift</div><span class="sw-category">QUANTITY TAKEOFF</span></div><div class="sw-card"><img src="sketchup.png" alt="" loading="lazy"><div class="sw-name">SketchUp</div><span class="sw-category">3D MODELING</span></div><div class="sw-card"><img src="microsoft.png" alt="" loading="lazy"><div class="sw-name">Microsoft Office</div><span class="sw-category">REPORTING</span></div><div class="sw-card"><img src="photoshop.png" alt="" loading="lazy"><div class="sw-name">Photoshop</div><span class="sw-category">IMAGE DESIGN</span></div><div class="sw-card"><img src="capcut.jpg" alt="" loading="lazy"><div class="sw-name">CapCut</div><span class="sw-category">VIDEO EDITING</span></div><div class="sw-card"><img src="canva.png" alt="" loading="lazy"><div class="sw-name">Canva</div><span class="sw-category">VISUAL CONTENT</span></div>
+    </div></div></section>
 
-<!-- SOFTWARES -->
-<section id="softwares" class="section">
-  <div class="container reveal">
-    <div class="sw-head">
-      <p class="section-label">Tools I Use</p>
-      <h2 class="section-heading">Software &amp; <span class="alt">Applications</span></h2>
-    </div>
+    <section id="experience" class="section bg-light"><div class="container reveal"><div class="exp-head"><p class="section-label">Work history</p><h2 class="section-heading">Experience <span class="alt">that delivers</span></h2><p class="exp-subline">Construction project coordination, quantity surveying, cost estimation, and customer-facing work.</p></div><div class="exp-stats"><div class="exp-stat"><span class="stat-num">6+</span><span class="stat-lbl">Years experience</span></div><div class="exp-stat"><span class="stat-num">3</span><span class="stat-lbl">Organizations</span></div></div><div class="timeline">
+      <article class="timeline-item reveal"><div class="timeline-num">01</div><div class="timeline-card"><div class="tc-header"><div><h3 class="tc-role">Project Engineer</h3><p class="tc-company">Kanaway Builders Corporation</p></div><span class="tc-badge current">Current</span></div><p class="tc-date">2025 – 2026</p><hr class="tc-divider"><ul class="tc-list"><li>Prepared digital quantity takeoffs in Bluebeam Revu and PlanSwift to support material and cost planning.</li><li>Reviewed drawings, specifications, and technical documents for scope, quantities, and project requirements.</li><li>Supported project planning and coordinated day-to-day construction activities.</li><li>Tracked schedules, manpower, and resources using Excel and Google Sheets.</li><li>Followed up with contractors, suppliers, and site personnel to support work coordination.</li></ul><div class="tc-pills"><span class="tc-pill">Bluebeam</span><span class="tc-pill">PlanSwift</span><span class="tc-pill">Quantity Takeoff</span><span class="tc-pill">Project Planning</span></div></div></article>
+      <article class="timeline-item reveal"><div class="timeline-num">02</div><div class="timeline-card"><div class="tc-header"><div><h3 class="tc-role">Quantity &amp; Site Engineer</h3><p class="tc-company">Coastland Construction and Development Corp.</p></div><span class="tc-badge past">2023 – 2025</span></div><p class="tc-date">2023 – 2025 · 2 years</p><hr class="tc-divider"><ul class="tc-list"><li>Developed construction estimates, budgets, and bills of quantities.</li><li>Prepared weekly and monthly accomplishment reports to support progress monitoring.</li><li>Tracked work schedules, material needs, and workforce deployment against site requirements.</li><li>Coordinated with project managers, subcontractors, and suppliers.</li><li>Inspected ongoing work for project requirements, quality, and safety practices.</li></ul><div class="tc-pills"><span class="tc-pill">Cost Estimation</span><span class="tc-pill">BOQ</span><span class="tc-pill">Site Inspection</span><span class="tc-pill">Progress Reporting</span></div></div></article>
+      <article class="timeline-item reveal"><div class="timeline-num">03</div><div class="timeline-card"><div class="tc-header"><div><h3 class="tc-role">Customer Chat Support / Sales Representative</h3><p class="tc-company">Jacknbo Clothing · U.S.-based</p></div><span class="tc-badge past">2020 – 2022</span></div><p class="tc-date">2020 – 2022 · 2 years</p><hr class="tc-divider"><ul class="tc-list"><li>Managed customer-facing Instagram communication for a U.S.-based baby-clothing business.</li><li>Guided customers through product questions and purchase decisions with clear, helpful responses.</li><li>Resolved customer concerns and earned recognition as a top weekly and monthly sales performer.</li></ul><div class="tc-pills"><span class="tc-pill">Customer Support</span><span class="tc-pill">Sales</span><span class="tc-pill">Instagram</span><span class="tc-pill">Remote Work</span></div></div></article>
+    </div></div></section>
 
-    <div class="sw-grid">
-      <div class="sw-card"><img class="sw-icon-img" src="autocad.png" alt="AutoCAD" loading="lazy"><div class="sw-name">AutoCAD</div><span class="sw-category">CAD & DRAFTING</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="bluebeam.png" alt="Bluebeam" loading="lazy"><div class="sw-name">Bluebeam Revu</div><span class="sw-category">PLAN REVIEW</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="planswift.jpg" alt="PlanSwift" loading="lazy"><div class="sw-name">PlanSwift</div><span class="sw-category">QUANTITY TAKEOFF</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="sketchup.png" alt="SketchUp" loading="lazy"><div class="sw-name">SketchUp</div><span class="sw-category">3D MODELING</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="microsoft.png" alt="Microsoft Office" loading="lazy"><div class="sw-name">Microsoft Office</div><span class="sw-category">REPORTING & OFFICE</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="photoshop.png" alt="Photoshop" loading="lazy"><div class="sw-name">Adobe Photoshop</div><span class="sw-category">IMAGE DESIGN</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="capcut.jpg" alt="CapCut" loading="lazy"><div class="sw-name">CapCut</div><span class="sw-category">VIDEO EDITING</span></div>
-      <div class="sw-card"><img class="sw-icon-img" src="canva.png" alt="Canva" loading="lazy"><div class="sw-name">Canva</div><span class="sw-category">VISUAL CONTENT</span></div>
-    </div>
-  </div>
-</section>
+    <section id="projects" class="section"><div class="container reveal"><div class="projects-head"><p class="section-label">Selected engineering work</p><h2 class="section-heading">Featured <span class="alt">projects</span></h2><p class="skills-intro">A selection of project work and case studies. Use the filters to find relevant experience.</p></div><div class="project-toolbar" aria-label="Filter projects"><label for="project-search">Search</label><input id="project-search" type="search" placeholder="Title, location, or description"><label for="project-category-filter">Category</label><select id="project-category-filter"><option value="all">All categories</option></select></div><p id="project-filter-count" class="project-filter-count" aria-live="polite"></p><div class="project-cards"><p id="database-project-status" class="project-database-status" role="status" aria-live="polite">Loading projects…</p></div></div></section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="section bg-light">
-  <div class="container reveal">
-    <div class="exp-head">
-      <p class="section-label">Work History</p>
-      <h2 class="section-heading">My <span class="alt">Experience</span></h2>
-      <p class="exp-subline">Experience spanning construction project coordination, quantity surveying, cost estimation, and remote customer support.</p>
-    </div>
-
-    <!-- Stats row -->
-    <div class="exp-stats">
-      <div class="exp-stat"><span class="stat-num">6+</span><span class="stat-lbl">Years experience</span></div>
-      <div class="exp-stat"><span class="stat-num">3</span><span class="stat-lbl">Companies</span></div>
-    </div>
-
-    <div class="timeline">
-
-      <div class="timeline-item reveal">
-        <div class="timeline-num">01</div>
-        <div class="timeline-card">
-          <div class="tc-header">
-            <div>
-              <h3 class="tc-role">Project Engineer</h3>
-              <p class="tc-company">Kanaway Builders Corporation</p>
-            </div>
-            <span class="tc-badge current">● Current</span>
-          </div>
-          <p class="tc-date">📅 2025 – 2026</p>
-          <hr class="tc-divider">
-          <ul class="tc-list">
-            <li>Prepared digital quantity take-offs in Bluebeam Revu and PlanSwift to support material and cost planning.</li>
-            <li>Checked drawings, specifications, and technical documents for scope, quantities, and project requirements.</li>
-            <li>Assisted with project planning and coordinated day-to-day construction activities.</li>
-            <li>Maintained schedule, manpower, and resource tracking using Excel and Google Sheets.</li>
-            <li>Followed up with contractors, suppliers, and site personnel to support work coordination.</li>
-          </ul>
-          <div class="tc-pills">
-            <span class="tc-pill">Bluebeam</span>
-            <span class="tc-pill">PlanSwift</span>
-            <span class="tc-pill">Quantity Take-Off</span>
-            <span class="tc-pill">Project Planning</span>
-            <span class="tc-pill">Site Coordination</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-num">02</div>
-        <div class="timeline-card">
-          <div class="tc-header">
-            <div>
-              <h3 class="tc-role">Quantity &amp; Site Engineer</h3>
-              <p class="tc-company">Coastland Construction and Development Corp.</p>
-            </div>
-            <span class="tc-badge past">2023 – 2025</span>
-          </div>
-          <p class="tc-date">📅 2023 – 2025 · 2 years</p>
-          <hr class="tc-divider">
-          <ul class="tc-list">
-            <li>Developed construction estimates, budgets, and bills of quantities (BOQs).</li>
-            <li>Prepared weekly and monthly accomplishment reports to support progress monitoring.</li>
-            <li>Tracked work schedules, material needs, and workforce deployment against site requirements.</li>
-            <li>Coordinated with project managers, subcontractors, and suppliers on site-related matters.</li>
-            <li>Inspected ongoing works for alignment with project requirements, quality, and safety practices.</li>
-          </ul>
-          <div class="tc-pills">
-            <span class="tc-pill">Cost Estimation</span>
-            <span class="tc-pill">BOQ</span>
-            <span class="tc-pill">Site Inspection</span>
-            <span class="tc-pill">Progress Reporting</span>
-            <span class="tc-pill">Safety Protocols</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="timeline-item reveal">
-        <div class="timeline-num">03</div>
-        <div class="timeline-card">
-          <div class="tc-header">
-            <div>
-              <h3 class="tc-role">Customer Chat Support / Sales Representative</h3>
-              <p class="tc-company">Jacknbo Clothing · U.S.-Based</p>
-            </div>
-            <span class="tc-badge past">2020 – 2022</span>
-          </div>
-          <p class="tc-date">📅 2020 – 2022 · 2 years</p>
-          <hr class="tc-divider">
-          <ul class="tc-list">
-            <li>Managed customer-facing Instagram communication for a U.S.-based baby-clothing business.</li>
-            <li>Handled incoming chats, introduced products, and guided customers through purchase decisions.</li>
-            <li>Resolved product questions and customer concerns with clear, service-oriented responses.</li>
-            <li>Earned recognition as a top weekly and monthly sales performer.</li>
-          </ul>
-          <div class="tc-pills">
-            <span class="tc-pill">Customer Support</span>
-            <span class="tc-pill">Sales</span>
-            <span class="tc-pill">Instagram Marketing</span>
-            <span class="tc-pill">Brand Building</span>
-            <span class="tc-pill">Remote Work</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="section">
-  <div class="container reveal">
-    <div class="projects-head">
-      <p class="section-label">Sample Engineering Works</p>
-      <h2 class="section-heading">Featured <span class="alt">Projects</span></h2>
-    </div>
-
-    <div class="project-toolbar" aria-label="Filter projects">
-      <label class="project-search-label" for="project-search">Search projects</label>
-      <input id="project-search" type="search" placeholder="Search title, location, or description">
-      <label class="project-filter-label" for="project-category-filter">Category</label>
-      <select id="project-category-filter"><option value="all">All categories</option></select>
-    </div>
-    <p id="project-filter-count" class="project-filter-count" aria-live="polite"></p>
-    <div class="project-cards">
-      <p id="database-project-status" class="project-database-status" role="status" aria-live="polite">Loading additional projects…</p>
-      <!-- Project cards are now loaded from Supabase by public-projects.js. -->
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="section contact-section">
-  <div class="contact-bg-grid"></div>
-  <div class="contact-bg-orb orb-1"></div>
-  <div class="contact-bg-orb orb-2"></div>
-
-  <div class="container reveal">
-    <div class="contact-grid">
-
-      <div class="contact-left">
-        <p class="section-label">Get In Touch</p>
-        <h2 class="section-heading">Let's <span class="alt">Work<br>Together</span></h2>
-        <p class="contact-desc">Open to employment opportunities in civil engineering, quantity surveying, estimation, and project coordination. I welcome conversations with recruiters and teams seeking a detail-oriented professional.</p>
-
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="contact-icon-box">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72 ..."/></svg>
-            </div>
-            <div class="contact-detail">
-              <div class="lbl">Phone / WhatsApp</div>
-              <a class="val" href="tel:+639302139218">+63 930 213 9218</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon-box">
-              <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            </div>
-            <div class="contact-detail">
-              <div class="lbl">Email</div>
-              <a class="val" href="https://mail.google.com/mail/?view=cm&tf=1&to=jimsond.ragas@gmail.com" target="_blank" rel="noopener noreferrer">jimsond.ragas@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon-box">
-              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div class="contact-detail">
-              <div class="lbl">Location</div>
-              <span class="val">Tagum City, Davao del Norte, PH</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="social-row">
-          <a class="social-pill" href="https://www.linkedin.com/in/jimson-ragas-85046b3b7/" target="_blank" rel="noopener noreferrer" aria-label="Open LinkedIn profile">
-            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-            LinkedIn
-          </a>
-          <a class="social-pill" href="https://mail.google.com/mail/?view=cm&tf=1&to=jimsond.ragas@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Compose email in Gmail">
-            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Email
-          </a>
-          <a class="social-pill" href="CV- RAGAS JIMSON D..pdf" download>
-            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Resume
-          </a>
-        </div>
-      </div>
-
-      <div class="form-card">
-        <div class="form-card-label">Send a message</div>
-        <div class="form-card-title">Tell me about an opportunity</div>
-
-        <form id="contact-form" action="https://formspree.io/f/mnjkzvrv" method="POST" novalidate>
-          <div class="form-row">
-            <input class="form-input" type="text" name="name" placeholder="Your name" required>
-            <input class="form-input" type="email" name="email" placeholder="your@email.com" required>
-          </div>
-          <div class="form-group">
-            <input class="form-input" type="text" name="subject" placeholder="Subject" required>
-          </div>
-          <div class="form-group">
-            <textarea class="form-input" name="message" placeholder="Share the role, team, or opportunity you would like to discuss…" rows="5" required></textarea>
-          </div>
-
-          <input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-          <input type="hidden" name="_subject" value="New message from Portfolio website">
-
-          <button type="submit" class="btn-send">
-            Send Message
-            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          </button>
-
-          <div class="availability-dot">
-            <span class="dot-pulse"></span>
-            Open to employment opportunities · Typically replies within 24 hrs
-          </div>
-          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 Jimson D. Ragas · Licensed Civil Engineer</span>
-</footer>
-
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="public-projects.js" defer></script>
-<script src="script.js"></script>
-<script src="analytics.js" defer></script>
-
+    <section id="contact" class="section contact-section"><div class="contact-bg-grid" aria-hidden="true"></div><div class="container reveal"><div class="contact-grid"><div class="contact-left"><p class="section-label">Get in touch</p><h2 class="section-heading">Let’s build<br><span class="alt">something solid.</span></h2><p class="contact-desc">Open to opportunities in civil engineering, quantity surveying, estimation, and project coordination. I welcome conversations with recruiters and project teams.</p><div class="contact-items"><div class="contact-item"><div class="contact-icon-box" aria-hidden="true">⌖</div><div class="contact-detail"><div class="lbl">Phone / WhatsApp</div><a class="val" href="tel:+639302139218">+63 930 213 9218</a></div></div><div class="contact-item"><div class="contact-icon-box" aria-hidden="true">✉</div><div class="contact-detail"><div class="lbl">Email</div><a class="val" href="mailto:jimsond.ragas@gmail.com">jimsond.ragas@gmail.com</a></div></div><div class="contact-item"><div class="contact-icon-box" aria-hidden="true">⌖</div><div class="contact-detail"><div class="lbl">Location</div><span class="val">Tagum City, Davao del Norte, Philippines</span></div></div></div><div class="social-row"><a class="social-pill" href="https://www.linkedin.com/in/jimson-ragas-85046b3b7/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="social-pill" href="CV- RAGAS JIMSON D..pdf" download>Download resume ↓</a></div></div>
+      <div class="form-card"><p class="form-card-label">Start a conversation</p><h3 class="form-card-title">Tell me about the opportunity.</h3><form id="contact-form" action="https://formspree.io/f/mnjkzvrv" method="POST" novalidate><div class="form-row"><input class="form-input" type="text" name="name" placeholder="Your name" aria-label="Your name" required><input class="form-input" type="email" name="email" placeholder="Your email" aria-label="Your email" required></div><div class="form-group"><input class="form-input" type="text" name="subject" placeholder="Subject" aria-label="Subject" required></div><div class="form-group"><textarea class="form-input" name="message" placeholder="Share a few details…" aria-label="Message" rows="5" required></textarea></div><input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true"><input type="hidden" name="_subject" value="New message from portfolio"><button type="submit" class="btn-send">Send message <span aria-hidden="true">↗</span></button><p class="availability-dot"><span class="dot-pulse"></span>Open to opportunities · Usually replies within 24 hours</p><div id="form-status" class="form-status" role="status" aria-live="polite"></div></form></div>
+    </div></div></section>
+  </main>
+  <footer><span>© 2026 Jimson D. Ragas · Licensed Civil Engineer</span><a href="#hero">Back to top ↑</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="public-projects.js" defer></script><script src="script.js"></script><script src="analytics.js" defer></script>
 </body>
 </html>
-
