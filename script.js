@@ -348,6 +348,6 @@ document.addEventListener('DOMContentLoaded', () => {
  const hero=document.querySelector('#hero'), frame=hero?.querySelector('.hero-photo-frame');
  if(!frame||frame.querySelector('.profile-hud'))return;
  const hud=document.createElement('div');hud.className='profile-hud';hud.setAttribute('aria-hidden','true');
- hud.innerHTML='<span class="hud-cross hud-cross-a">+</span><span class="hud-cross hud-cross-b">+</span><span class="hud-ring"></span>';
+ hud.innerHTML='';
  frame.append(hud);
 })();
