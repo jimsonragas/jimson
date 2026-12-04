@@ -1255,3 +1255,10 @@ body{isolation:isolate}
 .bp-line{fill:none;stroke:rgba(216,184,121,.34);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 7;animation:bpDash 28s linear infinite}
 .bp-line path{vector-effect:non-scaling-stroke}
 .bp-dot{fill:#d8b879;filter:drop-shadow(0 0 5px rgba(216,184,121,.7));opacity:.8}
+
+
+/* CAD plotter-like line reveal: subtle staggered traces over building, bridge and roadway */
+#hero .bp-line path.bp-trace{stroke-dasharray:var(--trace-length)!important;stroke-dashoffset:var(--trace-length);animation:cadPlot 8.5s ease-in-out var(--trace-delay,0s) infinite alternate;}
+#hero .bp-line{stroke-dasharray:none;animation:none}
+@keyframes cadPlot{0%{stroke-dashoffset:var(--trace-length);opacity:.18}18%{opacity:.65}72%{stroke-dashoffset:0;opacity:.85}100%{stroke-dashoffset:0;opacity:.55}}
+@media(prefers-reduced-motion:reduce){#hero .bp-line path.bp-trace{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
