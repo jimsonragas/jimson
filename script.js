@@ -348,6 +348,6 @@ document.addEventListener('DOMContentLoaded', () => {
  const hero=document.querySelector('#hero'), frame=hero?.querySelector('.hero-photo-frame');
  if(!frame||frame.querySelector('.profile-hud'))return;
  const hud=document.createElement('div');hud.className='profile-hud';hud.setAttribute('aria-hidden','true');
- hud.innerHTML='<span class="hud-tag hud-top">FIELD // 01</span><span class="hud-tag hud-side">STRUCTURAL • DESIGN</span><span class="hud-cross hud-cross-a">+</span><span class="hud-cross hud-cross-b">+</span><span class="hud-ring"></span><span class="hud-readout"><i>PROFILE SCAN</i><b>ENGINEERING</b><small>STATUS: ONLINE</small></span>';
+ hud.innerHTML='<span class="hud-cross hud-cross-a">+</span><span class="hud-cross hud-cross-b">+</span><span class="hud-ring"></span>';
  frame.append(hud);
 })();
